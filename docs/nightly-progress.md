@@ -1,9 +1,9 @@
 # Charcoal Hub — Nightly Progress
 
-Last updated: 2026-11-28
-Current: N19
-Next: N20 — main-site page-count review (25 → 30–35)
-Status: N19 complete; extended queue open
+Last updated: 2026-11-29
+Current: N20
+Next: N21 — container-tonnage consistency pass across main-site pages
+Status: N20 complete; 30 indexable pages; extended queue closed
 
 ## Completed
 
@@ -27,7 +27,8 @@ Status: N19 complete; extended queue open
 | N16 | Manufacturing service page (queue extension) | 2026-11-24 | `911209a` | 26 pages | `/manufacturing/` 348 → 2,561 visible `<main>` words, 9 content H2 plus FAQ and CTA, 1 H1, title 58, description 146. Reframed from a process explainer into the page about how a run is managed: catalogue vs built-to-specification order, a buyer/sourcing-desk/factory decision split, the six-stage line in brief (depth left to the pillar), six QC gates each with its record, the nine-field specification model, the four-stage qualification workflow with the directory's real state (3 Supplier Reported, 5 Unverified, no supplier Verified), a source-to-claim table for supplier-declared data, why no plant capacity is published, and the document set. Service + BreadcrumbList + Organization + FAQPage; no Offer, price or availability. RFQ 3×; inbound links added from `/private-label/` and the manufacturing pillar. |
 | N17 | Export service page (queue extension) | 2026-11-25 | `7005c23` | 26 pages | `/export/` 446 → 3,146 visible `<main>` words, 10 content H2 plus FAQ and CTA, 1 H1, title 57, description 153. Rebuilt from a three-card summary into the shipping page: the five parties and what each controls, an Incoterms 2020 table (obligation, risk transfer and the charcoal-specific catch per term, including the FCA-vs-FOB container gap and the CIF 110% / ICC(C) minimum), the document set split by job with what each document proves and does not, UN 1361 Class 4.2 and the withdrawal of the self-heating exemption under IMDG 42-24, a loading plan that reconciles conflicting published tonnage ranges by packaging basis, six destination checks (tariff, DG acceptance, permit, labelling/GPSR, ISPM 15, EUDR determination), and letter-of-credit document discipline. Service + BreadcrumbList + Organization + FAQPage (5 questions matching visible text); no Offer, price or availability. |
 | N18 | Testing gateway (queue extension) | 2026-11-26 | `787ad15` | 26 pages | `/testing/` 370 → 1,622 visible `<main>` words, 6 content H2 plus FAQ and CTA, 1 H1, title 57, description 141. Rebuilt from a six-card list into the testing-document gateway: method reference vs supplier datasheet vs test report/COA and what each can prove; the six core metrics with the method and basis that must travel with each figure; four request types (method reference, specification review, sampling/testing scope, pre-shipment inspection) with what to send; an eight-field COA reading table and five named failure patterns; and an explicit scope box (not a laboratory, no accreditation, 0 published reports). WebPage + BreadcrumbList + Organization + FAQPage (4 questions matching visible text); no Offer, price or availability. Links testing `/tests/`, `/methods-vs-reports/`, `/reports/`; `/request-quote/` and `/request-sample/` once each. |
-
+| N19 | Request quote + sample pages (queue extension) | 2026-11-28 | `4b011fa` | 26 pages | `/request-quote/` 275 → 1,878 visible `<main>` words and `/request-sample/` 85 → 1,825; 9 H2 each, 1 H1; quote covers the eight elements a quotation must state, unit-of-quote table, seven comparability breaks and what will not be quoted; sample covers what a sample can prove, four sample types, eight field checks and terms confirmed per request. No lead time, sample price or freight rate published. |
+| N20 | Main-site page-count review | 2026-11-29 | `c56f92f` | 31 pages / 30 indexable | Added five reference pages with real query intent and an existing evidence base: `/charcoal-cube-sizes/` (1,759 words), `/applications/` (1,442), `/suppliers/` (1,390), `/coconut-shell-vs-bamboo-charcoal/` (1,696) and `/charcoal-glossary/` (1,322). 25 → 30 indexable pages, 30 sitemap URLs. No price, stock, certificate, client or capacity claim added; the open fields (26/27 mm chemistry, bamboo fixed carbon, BBQ supplier records, size tolerances, supplier documents) are stated as open. Details: `docs/page-count-review-2026-11.md`. |
 ## Partial / Blocked
 
 | Night | Task | Reason | Next action |
@@ -257,6 +258,23 @@ Status: N19 complete; extended queue open
 - Forms unchanged in behaviour: same Formspree action with the mailto fallback, two fields added (email on the sample form, which had none; "what will you test" on the sample form). No new backend or tracking was introduced.
 - Inbound links to both pages already existed from nav, footer, homepage, product pages, service pages and the pillars; no new inbound links were needed.
 
+## N20 verification detail
+
+- `npm run build` (guotan) → 31 pages (30 indexable + 404); markdown negotiation 30 generated / 1 skipped (404). Sitemap 30 URLs.
+- Five pages added, all with one H1 and title ≤60 / description ≤160:
+  - `/charcoal-cube-sizes/`: 1,759 visible `<main>` words, 10 H2, title 43, description 149.
+  - `/applications/`: 1,442 words, 10 H2, title 46, description 154.
+  - `/suppliers/`: 1,390 words, 9 H2, title 43, description 160.
+  - `/coconut-shell-vs-bamboo-charcoal/`: 1,696 words, 11 H2, title 32, description 152.
+  - `/charcoal-glossary/`: 1,322 words, 6 H2, title 39, description 145.
+- `npm run check:links` → 31 pages, 1,493 internal links, 0 broken. `npm run audit:network` → all five sites pass: main 31 pages / 30 indexable / 30 sitemap / max title 57 / max desc 160; network total 128 built pages, 123 indexable.
+- Page count: 25 → 30 indexable (the plan's 30–35 floor reached). The review that selected and rejected candidates is `docs/page-count-review-2026-11.md`.
+- Rejected as filler or unsupported: `/charcoal-price/` (no real offer), `/certificates/` (no document on file), `/case-studies/` (no consent or order record), per-market pages (would assert regulatory positions without review), `/charcoal-grades/` and `/quality-control/` (would restate pillars/service pages), additional product categories (no record).
+- JSON-LD: WebPage + Organization + BreadcrumbList + FAQPage on sizes, applications, suppliers and glossary; Article + BreadcrumbList + Organization + FAQPage on the comparison; `DefinedTermSet` with 40 `DefinedTerm` entries on the glossary. No Offer, price or availability anywhere; `grep -rlE 'InStock|AggregateOffer|lowPrice|highPrice' dist/` returns nothing.
+- Evidence discipline: the 25/26/27 mm figures are the existing supplier-declared size records; bamboo ash and burn values are the existing FireMax datasheets, with fixed carbon and calorific value stated as missing rather than derived; the directory counts are the live 3 Supplier Reported / 5 Unverified / 0 Verified state; no certificate, capacity, client, price, MOQ or test result was added. The BBQ application is stated as an open category with no verified supplier record.
+- Internal links: footer gains five links; homepage product-database section gains four reference cards; products hub, coconut and hookah product pages, manufacturing and the knowledge gateway link the new pages; all five pages link `/request-quote/` and the glossary and applications pages link `/request-sample/`.
+- `llms.txt` now lists the five new pages.
+
 ## Extended queue (opened 2026-11-22)
 
 The 12-night queue is closed. The plan's remaining measurable gap is the commercial-page depth KPI (`<600 words → 0`) and the 25 vs 30–35 indexable-page target. This extension takes one page per night and does not add thin pages to move the count.
@@ -270,7 +288,8 @@ The 12-night queue is closed. The plan's remaining measurable gap is the commerc
 | N17 | `/export/` service page | 446 → 3,146 | done — Incoterms 2020 with risk points, document set by job, UN 1361/IMDG 42-24, three-basis loading plan, six destination checks, LC document discipline |
 | N18 | `/testing/` gateway | 370 → 1,622 | done — method vs datasheet vs report, what must travel with each core metric, four request types, eight-field COA reading table with five failure patterns, scope box; links testing `/tests/`, `/methods-vs-reports/`, `/reports/` |
 | N19 | `/request-quote/` + `/request-sample/` | 275 / 85 → 1,878 / 1,825 | done — quote: eight elements a quotation must state, what to send, unit-of-quote table, seven comparability breaks, what we will not quote, six-step request path; sample: what a sample can and cannot prove, four sample types, eight field checks, sample terms confirmed per request; no lead time published |
-| N20 | Main-site page-count review | 25 → 30–35 | only pages with a real query and evidence plan; no filler |
+| N20 | Main-site page-count review | 25 → 30–35 | done — 25 → 30 indexable; five reference pages (sizes, applications, suppliers, comparison, glossary); 1,322–1,759 words each; no filler page added |
+| N21 | Container-tonnage consistency pass | six main-site pages cite 14.4 t / 23.4 t without the packaging basis | align to the three bases already shown on `/export/`; label each figure; no deletion of the 14.4 t number |
 
 Each night still follows the rules: one unit, build, link check, audit gate, commit, push, update this file. If a unit cannot meet the acceptance without inventing a fact, record it as `partial` and stop.
 
@@ -304,6 +323,10 @@ Each night still follows the rules: one unit, build, link check, audit gate, com
 - Cluster membership is editorial: `cluster` is a required enum, and `start` in `src/data/clusters.ts` names three slugs per cluster. If an article slug is renamed, update the cluster's `start` list too — the page silently skips unknown slugs rather than failing the build.
 - The knowledge site's `<title>` suffix is now `Charcoal Hub` (not `Charcoal Hub Knowledge`) so long article headlines still fit 60 characters. The header brand and `site.name` are unchanged; do not reintroduce the 25-char suffix without re-running the metadata gate.
 - N6 sources are cited by designation only, with no outbound links, because web search was unavailable during that run. If a future pass has network access, add one official link per standard (ASTM, ISO, CEN, SAC) and keep the designation-plus-edition rule intact.
+
+- The supplier counts on `/suppliers/` (8 supplier profiles: 3 Supplier Reported, 5 Unverified, 0 Verified, 0 Third-Party Verified; one operator record excluded) are a live count, not a fixed claim. Re-check them whenever a manufacturer profile changes status, the same way the `/manufacturing/` counts are re-checked.
+- The 22 mm cube appears on the product pages at about 96 pieces per kilogram from the public size-class table, but it has no record in `data.guotan` and no chemistry. Do not add a 22 mm size page or a 22 mm product record until a supplier datasheet supports one; the size guide points readers to the enquiry route instead.
+- The five N20 reference pages organise existing records rather than adding evidence. If a 26/27 mm datasheet, a bamboo fixed-carbon value or a supplier document arrives, update the source record first and let these pages inherit it; do not type a new number into the reference copy.
 
 ## Rules
 
