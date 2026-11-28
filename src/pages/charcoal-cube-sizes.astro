@@ -1,0 +1,268 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../data/site-config';
+import { SITES } from '../lib/sites';
+import { breadcrumbJsonLd, organizationJsonLd, webPageJsonLd, faqPageJsonLd } from '../lib/seo';
+
+const canonical = `${SITES.main}/charcoal-cube-sizes/`;
+const title = 'Charcoal Cube Sizes: 25 mm, 26 mm and 27 mm';
+const description =
+  'How the 25, 26 and 27 mm hookah charcoal size classes differ, what pieces per kilogram means, and how to write a size tolerance into a purchase spec.';
+
+const faqs = [
+  {
+    q: 'Is 25 mm or 26 mm charcoal better for hookah?',
+    a: 'Neither is better in the abstract. The 25 mm class is the common default and packs about 72 cubes per kilogram; the 26 mm class packs about 64 and gives slightly more mass per piece. What decides the session is the combination of size, density, moisture and the bowl you use — not the diameter on its own.',
+  },
+  {
+    q: 'Does a bigger cube burn longer?',
+    a: 'Per cube, yes: a larger piece carries more mass, so it usually holds heat longer than a smaller piece of the same material. Per kilogram the difference is much smaller, because the same mass is being burned. Our records do not contain a controlled burn comparison across the three size classes, so the per-cube expectation is not a measured result.',
+  },
+  {
+    q: 'Can I order 22 mm cubes?',
+    a: 'A supplier statement in our 26 mm record says the 22, 25, 26 and 27 mm classes run on the same production line, and the product pages quote about 96 pieces per kilogram for 22 mm from the same public table. There is no separate 22 mm record in the product database, so treat it as an enquiry item to confirm rather than a catalogued size with chemistry behind it.',
+  },
+  {
+    q: 'What size tolerance should I specify?',
+    a: 'Specify the nominal dimension, the instrument, the number of pieces measured, where on the piece the measurement is taken, and the band you will accept. A band of plus or minus 0.5 mm is common in the trade but is not a published standard. None of our three size records carries a measured tolerance range, so the number has to be agreed in the purchase specification.',
+  },
+  {
+    q: 'Why do two suppliers quote different pieces per kilogram for the same size?',
+    a: 'Piece count per kilogram depends on the true dimensions, the density of the carbonised material, moisture content at packing and how tightly the pieces nest in the carton. A nominal 25 mm cube that is actually 24.6 mm, or one made from a denser batch, will not count the same. The count is a check on the specification, not a substitute for it.',
+  },
+];
+
+const jsonLd = [
+  breadcrumbJsonLd([
+    { name: 'Home', url: `${SITES.main}/` },
+    { name: 'Charcoal Cube Sizes', url: canonical },
+  ]),
+  organizationJsonLd({
+    id: SITES.main,
+    name: 'Charcoal Hub',
+    description: site.description,
+  }),
+  webPageJsonLd({
+    id: canonical,
+    name: title,
+    description,
+    siteId: SITES.main,
+    mainEntityId: SITES.main,
+  }),
+  faqPageJsonLd({ id: `${canonical}#faq`, faqs }),
+];
+---
+
+<BaseLayout
+  site={site}
+  title={title}
+  description={description}
+  canonical={canonical}
+  jsonLd={jsonLd}
+  breadcrumbs={[{ name: 'Home', url: '/' }, { name: 'Charcoal Cube Sizes', url: '/charcoal-cube-sizes/' }]}
+>
+  <div class="page-title container">
+    <h1>Charcoal Cube Sizes</h1>
+    <p class="lede">
+      A size class is a nominal dimension, not a promise about the pieces in the carton. This page
+      sets out the 25, 26 and 27 mm hookah classes we hold records for, what the piece count per
+      kilogram actually tells you, and the tolerance lines most purchase specifications leave blank.
+    </p>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <h2>What a Size Class Means</h2>
+      <div class="prose">
+        <p>
+          Charcoal cubes are sold by a nominal class — 25 mm, 26 mm, 27 mm — and the class is a
+          target, not a measured average. Individual pieces vary with the press, the shrinkage during
+          drying and the wear between the press and the packing line. A buyer who orders “25 mm” and
+          receives pieces from 23.8 to 26.1 mm has received the class; whether that spread is
+          acceptable is a separate question the specification has to answer.
+        </p>
+        <p>
+          That distinction matters commercially because the same nominal class can fill a carton
+          differently at two factories. The piece count per kilogram is the quickest way to see the
+          difference, and the easiest number to check on arrival. It is not a quality grade.
+        </p>
+      </div>
+
+      <h2>The Three Size Classes in the Product Database</h2>
+      <div class="prose">
+        <p>
+          Three hookah size classes carry a record. All three are supplier-declared, taken from a
+          public size-class table rather than from a measured batch; the piece counts are planning
+          figures and the tolerance field is empty because no deviation range was published.
+        </p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Class</th><th>Nominal dimension</th><th>Pieces per kg</th><th>Volume per piece</th><th>Record status</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>25 mm</td><td class="spec-value">25 × 25 × 25 mm</td><td class="spec-value">~72</td><td class="spec-value">15,625 mm³</td><td>Supplier-declared; tolerance pending</td></tr>
+            <tr><td>26 mm</td><td class="spec-value">26 × 26 × 26 mm</td><td class="spec-value">~64</td><td class="spec-value">17,576 mm³</td><td>Supplier-declared; chemistry pending</td></tr>
+            <tr><td>27 mm</td><td class="spec-value">27 × 27 × 27 mm</td><td class="spec-value">~56</td><td class="spec-value">19,683 mm³</td><td>Supplier-declared; chemistry pending</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="updated">
+        Source: public size-class table recorded in the
+        <a href={`${SITES.data}/sizes/`} target="_blank" rel="noopener">size records</a>, fetched
+        2026-10-07. Nominal dimensions and piece counts are supplier-declared, not independently
+        measured. A 22 mm class appears in the same public table at about 96 pieces per kilogram, but
+        it has no separate record in the product database and no chemistry record.
+      </p>
+
+      <h2>What Changes Between 25, 26 and 27 mm</h2>
+      <div class="prose">
+        <p>
+          The three classes scale by roughly one millimetre, and volume scales with the cube of the
+          dimension. Moving from 25 to 26 mm adds about 12.5% volume per piece; 26 to 27 mm adds
+          about 12.0%; 25 to 27 mm adds about 26.0%. The recorded piece counts move in the opposite
+          direction and broadly in step: 72 pieces per kilogram against 64 is a ratio of 1.125, the
+          same as the 25→26 mm volume step, while 64 against 56 is 1.143 against a 26→27 mm volume
+          step of 1.120. That agreement is a useful consistency check — it reads as one material at
+          three sizes, with rounding in the published counts, rather than three unrelated products.
+        </p>
+        <p>
+          What the arithmetic does <em>not</em> tell you is burn time. A larger cube carries more
+          mass and, for the same material and airflow, usually holds heat longer per piece. Per
+          kilogram the difference narrows, because a kilogram is a kilogram. The practical difference
+          is in how you use it: a 27 mm cube gives a longer single-piece burn and fewer pieces per
+          bowl; a 25 mm cube gives more pieces to arrange and a shorter per-piece cycle. Session
+          length depends on how many pieces the bowl takes, not on the class name.
+        </p>
+      </div>
+
+      <h2>Pieces per Kilogram Is the Number That Moves Money</h2>
+      <div class="prose">
+        <p>
+          Retail packs are usually sold by weight and the buyer counts pieces. At 72 pieces per
+          kilogram, a 1 kg box holds about 72 cubes; at 56 pieces per kilogram, the same box holds
+          about 56. That is 22% fewer pieces for the same net weight. If your price is quoted per
+          box and your customer counts cubes, the class change is a product change, not a packaging
+          detail.
+        </p>
+        <p>
+          The count also affects the packing line and the carton. More, smaller pieces settle more
+          densely and can change the fill weight a fixed-volume carton holds. Fewer, larger pieces
+          leave more void space unless the carton is redesigned. Neither effect is captured by the
+          nominal dimension, which is why a specification that names only “25 mm” is incomplete.
+        </p>
+      </div>
+
+      <h2>How to Write a Tolerance Into the Specification</h2>
+      <div class="prose">
+        <p>
+          None of the three records publishes a measured tolerance range. That is not a gap you can
+          fill by assuming a number; it is a term you negotiate. A workable clause has five parts:
+        </p>
+        <ol>
+          <li><strong>Nominal and shape</strong> — for example a 25 mm cube, with the dimension defined across the flat faces.</li>
+          <li><strong>Instrument and sampling</strong> — calibrated caliper, a stated number of pieces drawn at random from the lot, and whether the largest dimension or the mean is judged.</li>
+          <li><strong>Acceptance band</strong> — the deviation you will accept, stated as a range rather than a word like “uniform”.</li>
+          <li><strong>Out-of-band rule</strong> — how many pieces may fall outside before the lot is rejected, and what happens to a rejected lot.</li>
+          <li><strong>Record</strong> — the measurement sheet that travels with the lot, so a later dispute has evidence on both sides.</li>
+        </ol>
+        <p>
+          A band of plus or minus 0.5 mm is common in the trade; it is a convention, not a standard,
+          and it should not be copied into a contract without deciding the sampling rule that goes
+          with it. The measurement method itself is described in the testing reference for
+          <a href={`${SITES.testing}/tests/size-tolerance/`} target="_blank" rel="noopener">size tolerance</a>.
+        </p>
+      </div>
+
+      <h2>Size Is One Line of the Specification</h2>
+      <div class="prose">
+        <p>
+          Dimension predicts packing and bowl fit. It does not predict heat, ash or odour. Two 25 mm
+          cubes from different feedstock can differ more in ash and fixed carbon than a 25 mm and a
+          27 mm cube from the same batch. Judge size alongside the chemistry — moisture, ash, volatile
+          matter and fixed carbon on a stated basis — and the physical checks that catch breakage and
+          density.
+        </p>
+        <p>
+          The product database holds the metric definitions in its
+          <a href={`${SITES.data}/specifications/`} target="_blank" rel="noopener">specification records</a>:
+          <a href={`${SITES.data}/specifications/size-tolerance/`} target="_blank" rel="noopener">size tolerance</a>,
+          <a href={`${SITES.data}/specifications/burning-time/`} target="_blank" rel="noopener">burning time</a>
+          and <a href={`${SITES.data}/specifications/ash-content/`} target="_blank" rel="noopener">ash content</a>.
+          The chemistry on the 26 mm and 27 mm records is still pending; only the 25 mm record carries
+          a supplier datasheet with ash, moisture and fixed carbon.
+        </p>
+      </div>
+
+      <h2>How to Check a Size Claim on Arrival</h2>
+      <div class="prose">
+        <p>
+          The check takes about twenty minutes and does not need a laboratory. Draw 20–30 pieces from
+          the lot without choosing them, measure each across the same face with a caliper, and record
+          the minimum, maximum and mean. Weigh ten pieces and divide for the piece mass. Count one
+          kilogram and compare with the declared figure. Photograph the measured pieces next to the
+          caliper so the record is readable later.
+        </p>
+        <p>
+          That record answers three questions at once: whether the true size matches the class,
+          whether the spread is inside the agreed band, and whether the piece count is consistent with
+          the mass. If the count is low but the mean size is correct, density or moisture is the
+          likely cause, and the
+          <a href={`${SITES.testing}/tests/breakage/`} target="_blank" rel="noopener">breakage</a> and
+          <a href={`${SITES.testing}/tests/density/`} target="_blank" rel="noopener">density</a>
+          methods explain where to look next.
+        </p>
+      </div>
+
+      <h2>Choosing a Class</h2>
+      <div class="prose">
+        <p>
+          For hookah, the 25 mm class is the common default and the one with the most complete record
+          behind it. The 26 mm class is described by the supplier as the standard export size, with a
+          slightly longer per-piece burn and fewer pieces per kilogram. The 27 mm class sits at the
+          large end of the standard range: the longest per-cube burn and the lowest count. None of the
+          three is a premium grade; the class describes geometry, and the grade comes from the
+          material and the process.
+        </p>
+        <p>
+          If your bowl is sized for a specific cube, or your retail unit promises a piece count,
+          choose the class against that constraint first and settle the tolerance second. If you are
+          specifying from scratch, order a sample of two classes and measure both before committing to
+          a container. Our
+          <a href="/request-sample/">sample request</a> route records the class you want tested, and
+          the <a href="/products/hookah-charcoal/">hookah charcoal</a> page covers the product side.
+        </p>
+      </div>
+
+      <div class="callout-pending">
+        <span class="callout-title">Data pending — measured tolerance for all three classes</span>
+        <p>
+          The three size records carry a nominal dimension and a supplier-declared piece count only.
+          No measured deviation range, no piece-mass distribution and no batch chemistry is published
+          for the 26 mm or 27 mm classes. Those fields stay open until a supplier measurement sheet or
+          an inspection record supports them.
+        </p>
+      </div>
+
+      <h2>Size Questions</h2>
+      <div class="prose">
+        {faqs.map((f) => (
+          <div>
+            <h3>{f.q}</h3>
+            <p>{f.a}</p>
+          </div>
+        ))}
+      </div>
+
+      <div class="cta-banner">
+        <h2>Specifying a cube size?</h2>
+        <p>
+          Send the class, tolerance band, piece count per pack and destination — we will confirm what
+          can be quoted and which fields still need a supplier document.
+        </p>
+        <a class="btn btn-primary" href="/request-quote/">Request a Quote →</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

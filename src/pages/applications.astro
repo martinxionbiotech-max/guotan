@@ -1,0 +1,247 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../data/site-config';
+import { SITES } from '../lib/sites';
+import { breadcrumbJsonLd, organizationJsonLd, webPageJsonLd, faqPageJsonLd } from '../lib/seo';
+
+const canonical = `${SITES.main}/applications/`;
+const title = 'Charcoal Applications: Hookah, BBQ and Incense';
+const description =
+  'How hookah, BBQ and incense uses differ in charcoal format, size, burn profile and evidence — and which product records actually support each application.';
+
+const faqs = [
+  {
+    q: 'Which charcoal is best for hookah?',
+    a: 'For hookah, the format that matters is a natural cube lit on an external burner, in the 25–27 mm range, with low ash and a neutral odour. “Best” is a fit question: bowl size, session length and how the lounge lights charcoal decide more than the material name. Test a sample in your own setup before choosing a supplier.',
+  },
+  {
+    q: 'Can I use hookah cubes for a barbecue?',
+    a: 'You can burn them, but the economics and the geometry are wrong. Cubes are a small, uniform, comparatively expensive format designed for a bowl; a grill wants a size distribution that fills a bed and holds heat across an area. Our BBQ category does not yet carry a verified supplier record, so there is no measured BBQ performance claim to compare.',
+  },
+  {
+    q: 'Is quick-light charcoal the same product as natural charcoal?',
+    a: 'No. Quick-light charcoal carries an accelerant layer that lets it ignite from a match in under a minute; natural charcoal needs an external heat source and typically takes several minutes. The formats serve different occasions, and the ignition difference is a product decision rather than a quality ranking.',
+  },
+  {
+    q: 'What does “food-safe” mean for BBQ charcoal?',
+    a: 'It is not a single certificate. For a grill, the buyer is checking that the fuel does not transfer off-flavours or unwanted residue to food, which is assessed through the fuel specification, the binder and additives, and the supplier documents — not by a badge. Ask what is in the briquette and what evidence supports it.',
+  },
+  {
+    q: 'Why does the site not rank applications by quality?',
+    a: 'Because the records do not support a ranking. They hold different formats, different amounts of evidence and no controlled head-to-head tests. A ranking would invent a comparison the data cannot carry. The application pages describe the fit and the evidence state instead.',
+  },
+];
+
+const jsonLd = [
+  breadcrumbJsonLd([
+    { name: 'Home', url: `${SITES.main}/` },
+    { name: 'Applications', url: canonical },
+  ]),
+  organizationJsonLd({
+    id: SITES.main,
+    name: 'Charcoal Hub',
+    description: site.description,
+  }),
+  webPageJsonLd({
+    id: canonical,
+    name: title,
+    description,
+    siteId: SITES.main,
+    mainEntityId: SITES.main,
+  }),
+  faqPageJsonLd({ id: `${canonical}#faq`, faqs }),
+];
+---
+
+<BaseLayout
+  site={site}
+  title={title}
+  description={description}
+  canonical={canonical}
+  jsonLd={jsonLd}
+  breadcrumbs={[{ name: 'Home', url: '/' }, { name: 'Applications', url: '/applications/' }]}
+>
+  <div class="page-title container">
+    <h1>Charcoal Applications</h1>
+    <p class="lede">
+      Charcoal is not one product with one specification. A hookah bowl, a grill and an incense
+      burner each fix a different format, size and burn profile, and each leaves a different set of
+      numbers to verify. This page maps the three applications we publish records for, and states
+      plainly where the evidence stops.
+    </p>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <h2>Why Application Comes Before Specification</h2>
+      <div class="prose">
+        <p>
+          The same coconut shell can become a 25 mm cube, a 40 mm block or a pressed briquette. Those
+          formats behave differently in use even when the chemistry is identical, because geometry
+          controls how the piece heats, how air reaches it and how it fits the appliance. A
+          specification written before the application is chosen tends to over-specify the things that
+          are easy to measure and under-specify the things the user actually notices.
+        </p>
+        <p>
+          Start with four questions: what holds the fuel, how long must one load last, what does the
+          user smell or taste, and how is the fuel lit? The answers point to a format, and the format
+          points to the lines of the specification that matter.
+        </p>
+      </div>
+
+      <h2>Hookah and Shisha</h2>
+      <div class="prose">
+        <p>
+          Hookah is the most demanding of the three applications on consistency. The fuel sits in a
+          bowl under a perforated foil or screen, and the session depends on a steady, low-odour heat
+          source rather than a flame. Natural coconut shell cubes dominate the category: they are
+          dense, hold an ember for a long session and leave a pale ash that is easy to clear.
+        </p>
+        <p>
+          The measurements that decide acceptance are ash content, burning time, ignition time,
+          odour and size consistency. Moisture matters because it steals heat at the start; fixed
+          carbon matters because it is the fraction that glows. For a lounge, ignition time and
+          burn time are staffing variables as much as product variables — they set how long a guest
+          waits and how often the bowl is changed.
+        </p>
+        <p>
+          The product database records the application as
+          <a href={`${SITES.data}/applications/`} target="_blank" rel="noopener">Hookah / Shisha</a>
+          and links the ash and burning-time definitions. The
+          <a href="/products/hookah-charcoal/">hookah charcoal</a> page covers the formats we publish;
+          the <a href={`${SITES.knowledge}/knowledge/how-to-choose-hookah-charcoal/`} target="_blank" rel="noopener">selection guide</a>
+          covers the buying decision in more depth.
+        </p>
+      </div>
+
+      <h2>BBQ and Grilling</h2>
+      <div class="prose">
+        <p>
+          A grill wants the opposite of a cube: a size distribution, not a single nominal dimension.
+          Lump charcoal varies piece to piece and lights unevenly but burns with less added material;
+          briquettes are uniform, predictable and hold a bed together. The buyer's decision is
+          usually about the cooking style — direct grilling, low-and-slow, or a commercial rotisserie —
+          and about how much ash the operation is prepared to manage.
+        </p>
+        <p>
+          Our BBQ category is deliberately marked second-phase. The
+          <a href={`${SITES.data}/applications/`} target="_blank" rel="noopener">application records</a>
+          state that no supplier records are published for BBQ yet, and the
+          <a href="/products/bbq-charcoal/">BBQ product page</a> keeps its specification fields as
+          data pending rather than filling them from a generic template. That is an honest gap, not a
+          claim that the category is unimportant.
+        </p>
+        <p>
+          What can be said without a supplier record: for grilling, ask for the size distribution, the
+          ash content on a stated basis, the binder or additive list for briquettes, and the ignition
+          behaviour in the intended starter. Those four questions separate products far more reliably
+          than a brand comparison.
+        </p>
+      </div>
+
+      <h2>Incense and Specialty Burning</h2>
+      <div class="prose">
+        <p>
+          Incense use is a smaller category with a different constraint: the fuel often burns in a
+          small, confined holder and the sensory threshold is low. Two of the records in the product
+          database cover this use alongside hookah — the
+          <a href={`${SITES.data}/products/p-firemax-rb33-instant-light-tablet/`} target="_blank" rel="noopener">RB33 instant-light tablet</a>
+          and the
+          <a href={`${SITES.data}/products/p-firemax-si87-silver-bar/`} target="_blank" rel="noopener">SI87 silver bar</a>.
+          Both are supplier-declared, and both carry formats that differ from the cube range: a 33 mm
+          round tablet and a 90 × 25 × 12 mm bar.
+        </p>
+        <p>
+          The practical difference is ignition. The tablet is an instant-light product and declares
+          15–30 seconds for the silver and golden versions and 15–50 seconds for the black; the bar
+          declares 35–45 seconds. Neither is a natural-light cube, and neither should be specified
+          with a hookah cube's ignition expectation.
+        </p>
+      </div>
+
+      <h2>Quick-Light and Natural: A Format Decision</h2>
+      <div class="prose">
+        <p>
+          Within hookah and incense, the first fork is whether the product carries an accelerant.
+          Quick-light charcoal ignites from a match and is convenient for occasional users; natural
+          charcoal needs a burner or a bed of heat and is the format most lounges use. The trade-off
+          is not merely speed. An accelerant layer changes what is released during lighting, which is
+          why odour and start-up smoke are judged differently between the two families.
+        </p>
+        <p>
+          The knowledge hub compares the two directly in
+          <a href={`${SITES.knowledge}/knowledge/quick-light-vs-natural-coconut-charcoal/`} target="_blank" rel="noopener">quick-light vs natural coconut charcoal</a>.
+          For the sensory side, the
+          <a href={`${SITES.testing}/tests/odor/`} target="_blank" rel="noopener">odour method</a> explains
+          why the check is a sample test in the buyer's own setup rather than a datasheet figure.
+        </p>
+      </div>
+
+      <h2>Application Fit at a Glance</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Application</th><th>Format</th><th>Size / geometry</th><th>Metrics that decide acceptance</th><th>Evidence state</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Hookah / shisha</td><td class="spec-value">Natural cube, occasionally bar or tablet</td><td class="spec-value">25–27 mm cube; bar 90 × 25 × 12 mm</td><td>Ash, burn time, ignition, odour, size consistency</td><td>Supplier-declared records; 26/27 mm chemistry pending</td></tr>
+            <tr><td>BBQ / grilling</td><td class="spec-value">Lump or briquette</td><td class="spec-value">Size distribution, not a nominal class</td><td>Ash, heat behaviour, binder/additives, ignition</td><td>Category open; no verified supplier record</td></tr>
+            <tr><td>Incense / specialty</td><td class="spec-value">Tablet or bar</td><td class="spec-value">33 mm tablet; 90 × 25 × 12 mm bar</td><td>Odour, ignition, burn time, residue</td><td>Supplier-declared datasheets</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>What These Records Do Not Support</h2>
+      <div class="prose">
+        <p>
+          They do not support an application ranking. The records cover different formats, different
+          amounts of evidence and no controlled head-to-head test, so a statement that one application
+          or one product is “better” would be an opinion dressed as data. They also do not support a
+          performance claim for a specific supplier's batch: the values are supplier-declared, and the
+          verification status on each record says so.
+        </p>
+        <p>
+          What they do support is a buying brief. If you tell a supplier which application, which
+          appliance and which session length you are specifying for, the conversation moves from
+          “send your catalogue” to the four or five measurements that decide acceptance.
+        </p>
+      </div>
+
+      <h2>Choosing an Application Path</h2>
+      <div class="prose">
+        <p>
+          A lounge or distributor usually starts with hookah and needs consistency across batches more
+          than a novel format. A grill brand starts with the cooking style and the size distribution.
+          An incense or specialty buyer starts with the sensory result and the ignition method. In all
+          three cases the next step is the same: write the use, the appliance and the acceptance
+          checks into the enquiry, then ask for a sample that represents the production run.
+        </p>
+        <p>
+          The <a href="/request-sample/">sample request</a> route records what you will test, and the
+          <a href="/request-quote/">quote route</a> asks for the application, format, size and volume
+          so the answer can be specific. If an application is not covered by a record yet, the reply
+          should say so rather than substitute a generic specification.
+        </p>
+      </div>
+
+      <h2>Application Questions</h2>
+      <div class="prose">
+        {faqs.map((f) => (
+          <div>
+            <h3>{f.q}</h3>
+            <p>{f.a}</p>
+          </div>
+        ))}
+      </div>
+
+      <div class="cta-banner">
+        <h2>Sourcing for a specific application?</h2>
+        <p>
+          Send the appliance, session or cooking style, format and volume — we will map it to the
+          records that exist and name the fields still pending.
+        </p>
+        <a class="btn btn-primary" href="/request-quote/">Request a Quote →</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

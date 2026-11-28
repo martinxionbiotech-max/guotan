@@ -13,6 +13,11 @@ export const GET: APIRoute = async () => {
   L.push('## Core pages');
   L.push(`- [Home](${base}/): Coconut shell charcoal supplier for global B2B buyers.`);
   L.push(`- [Products](${base}/products/): Category overviews for coconut shell, hookah, BBQ and bamboo charcoal.`);
+  L.push(`- [Charcoal Cube Sizes](${base}/charcoal-cube-sizes/): 25 / 26 / 27 mm classes, pieces per kilogram and tolerance wording.`);
+  L.push(`- [Applications](${base}/applications/): Hookah, BBQ and incense — format, size and acceptance checks per use.`);
+  L.push(`- [Coconut Shell vs Bamboo Charcoal](${base}/coconut-shell-vs-bamboo-charcoal/): What the records support, and where the comparison breaks.`);
+  L.push(`- [Charcoal Suppliers](${base}/suppliers/): What the supplier directory publishes, status labels and qualification sequence.`);
+  L.push(`- [Charcoal Glossary](${base}/charcoal-glossary/): 40 specification, verification and shipping terms defined.`);
   L.push(`- [Coconut Shell Charcoal](${base}/products/coconut-shell-charcoal/): The core raw material.`);
   L.push(`- [Hookah Charcoal](${base}/products/hookah-charcoal/): 25mm / 26mm / 27mm cube charcoal.`);
   L.push(`- [Private Label](${base}/private-label/): Eight-step private label process.`);

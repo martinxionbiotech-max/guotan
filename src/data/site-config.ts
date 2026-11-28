@@ -32,6 +32,8 @@ export const site: SiteConfig = {
         { label: 'BBQ Charcoal', href: '/products/bbq-charcoal/' },
         { label: 'Bamboo Charcoal', href: '/products/bamboo-charcoal/' },
         { label: 'All Products', href: '/products/' },
+        { label: 'Charcoal Cube Sizes', href: '/charcoal-cube-sizes/' },
+        { label: 'Coconut vs Bamboo', href: '/coconut-shell-vs-bamboo-charcoal/' },
       ],
     },
     {
@@ -42,6 +44,7 @@ export const site: SiteConfig = {
         { label: 'Manufacturing', href: '/manufacturing/' },
         { label: 'Export', href: '/export/' },
         { label: 'Request Samples', href: '/request-sample/' },
+        { label: 'Applications', href: '/applications/' },
       ],
     },
     {
@@ -51,6 +54,8 @@ export const site: SiteConfig = {
         { label: 'Packaging', href: '/packaging/' },
         { label: 'Compliance', href: '/compliance/' },
         { label: 'Specifications', href: '/products/' },
+        { label: 'Supplier Directory', href: '/suppliers/' },
+        { label: 'Charcoal Glossary', href: '/charcoal-glossary/' },
       ],
     },
     {

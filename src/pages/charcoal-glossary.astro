@@ -1,0 +1,200 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../data/site-config';
+import { SITES } from '../lib/sites';
+import { breadcrumbJsonLd, organizationJsonLd, webPageJsonLd } from '../lib/seo';
+
+const canonical = `${SITES.main}/charcoal-glossary/`;
+const title = 'Charcoal Glossary: 40 Terms Buyers Need';
+const description =
+  'Forty charcoal terms buyers meet in specifications, certificates and shipping documents — defined plainly, with the record or method behind each.';
+
+const groups = [
+  {
+    h2: 'Material and Process',
+    terms: [
+      { t: 'Charcoal', d: 'The carbon-rich residue left when organic material is heated with little or no air, so it chars rather than burns.' },
+      { t: 'Char', d: 'The solid output of carbonisation before any binder, pressing or sizing — the raw material for a briquette.' },
+      { t: 'Carbonisation', d: 'Heating feedstock in a restricted-air kiln or retort to drive off water and volatiles and concentrate carbon.' },
+      { t: 'Retort', d: 'A sealed vessel that carbonises feedstock under controlled conditions and can capture the gases released.' },
+      { t: 'Briquette', d: 'A pressed shape made from char particles and a binder, formed under pressure so it holds together in use.' },
+      { t: 'Cube', d: 'A briquette pressed into a cube, the standard hookah format; sold by a nominal size class such as 25 mm.' },
+      { t: 'Lump charcoal', d: 'Irregular charcoal burned from wood or bamboo in a kiln, with no binder and no fixed piece geometry.' },
+      { t: 'Binder', d: 'The material that holds char particles together in a briquette, often a starch such as cassava; it burns and leaves ash.' },
+      { t: 'Extruded briquette', d: 'A briquette forced through a die, producing a continuous shape that is cut to length rather than pressed in a mould.' },
+      { t: 'Natural charcoal', d: 'Charcoal without an accelerant layer, lit from an external heat source such as a burner or a bed of embers.' },
+      { t: 'Quick-light / instant-light', d: 'Charcoal carrying an accelerant layer so it ignites from a match; faster to light, different during start-up.' },
+      { t: 'Activated carbon', d: 'A high-surface-area adsorbent made from carbon and used for filtration — a different product from fuel charcoal.' },
+    ],
+  },
+  {
+    h2: 'Specification and Analysis',
+    terms: [
+      { t: 'Proximate analysis', d: 'The four-part fuel analysis: moisture, volatile matter, ash and fixed carbon, all reported on the same basis.' },
+      { t: 'Moisture content', d: 'Water removable under stated drying conditions, as a percentage of sample mass; dead weight in a fuel.' },
+      { t: 'Volatile matter', d: 'Material driven off as gas or vapour when the sample is heated without air; it governs ignition and start-up smoke.' },
+      { t: 'Ash content', d: 'The non-combustible mineral residue left after complete combustion, reported on a stated basis.' },
+      { t: 'Fixed carbon', d: 'The solid carbon fraction, calculated as 100% minus moisture, volatile matter and ash on the same basis.' },
+      { t: 'Calorific value', d: 'Energy released per unit mass, reported as gross or net and in a stated unit such as kcal/kg or MJ/kg.' },
+      { t: 'Basis', d: 'What the percentage is measured against: as-received includes water, dry excludes it, dry ash-free excludes both water and ash.' },
+      { t: 'Method', d: 'The named procedure a result comes from, such as ASTM D3174 or ISO 18122; different methods are not interchangeable.' },
+      { t: 'ASTM', d: 'A US standards body whose D-series methods cover coal and charcoal analysis, including proximate and calorific tests.' },
+      { t: 'ISO', d: 'The international standards body; its 181xx series covers solid biofuel moisture, ash, volatiles and calorific value.' },
+      { t: 'GB/T', d: 'Chinese national recommended standards; a cited GB/T method must be checked to apply to charcoal, not another carbon product.' },
+      { t: 'Size tolerance', d: 'The permitted deviation of individual pieces from the nominal class, with the sampling and measurement rule that goes with it.' },
+      { t: 'Particle density', d: 'Mass per unit volume of the solid material itself, excluding the voids between pieces.' },
+      { t: 'Bulk density', d: 'Mass per unit volume of a heap or packed bed, including the air spaces between pieces.' },
+      { t: 'Piece mass', d: 'The mass of one piece; with the piece count it converts a nominal size into a packing expectation.' },
+    ],
+  },
+  {
+    h2: 'Quality and Verification',
+    terms: [
+      { t: 'COA (certificate of analysis)', d: 'A batch-specific document reporting measured values, the methods used and the sample they came from.' },
+      { t: 'Test report', d: 'A laboratory record of what was tested, how, on which sample, with results, units and basis.' },
+      { t: 'Accreditation', d: 'Formal recognition that a laboratory meets a standard such as ISO/IEC 17025 for the tests in its scope.' },
+      { t: 'Sampling', d: 'How a sample is drawn from a lot; if the sample is not representative, the result describes the sample only.' },
+      { t: 'Lot / batch', d: 'A defined quantity made under one set of conditions, the unit a COA or inspection result refers to.' },
+      { t: 'Retention sample', d: 'A sealed sample kept from a shipment so a later dispute can be tested against the material actually shipped.' },
+      { t: 'Pre-shipment inspection', d: 'A check of quantity, packing, marking and a drawn sample before the container is sealed.' },
+      { t: 'AQL', d: 'Acceptable quality limit — the sampling convention, described in ISO 2859-1, that sets how many defects a lot may carry.' },
+      { t: 'Supplier-declared', d: 'A value provided by the supplier about its own product, not independently tested; labelled as such throughout this network.' },
+      { t: 'Data pending', d: 'A field with no supportable value yet; it stays empty with a stated reason rather than being estimated.' },
+    ],
+  },
+  {
+    h2: 'Trade and Shipping',
+    terms: [
+      { t: 'MOQ', d: 'Minimum order quantity — the smallest run a supplier will schedule, often set by the production line rather than the charcoal.' },
+      { t: 'Private label', d: 'Product made to the buyer’s specification and sold under the buyer’s brand, with the buyer owning the artwork.' },
+      { t: 'White label', d: 'A ready-made product and pack that a buyer brands with minimal change; less control than private label.' },
+      { t: 'OEM', d: 'Original equipment manufacturing — the supplier builds to the buyer’s specification, including tooling and formulation.' },
+      { t: 'ODM', d: 'Original design manufacturing — the supplier designs and makes the product, and the buyer applies its brand.' },
+      { t: 'Dieline', d: 'The flat template showing cuts, folds and bleed that a carton artwork must follow to become a box.' },
+      { t: 'Incoterms', d: 'ICC delivery rules that allocate cost, risk and documents between buyer and seller; the current set is Incoterms 2020.' },
+      { t: 'FOB', d: 'Free on board — the seller delivers to the vessel at the named port and risk passes once the goods are on board.' },
+      { t: 'CIF', d: 'Cost, insurance and freight — the seller pays carriage and minimum cover to the destination port; risk still passes at shipment.' },
+      { t: 'DAP', d: 'Delivered at place — the seller delivers to a named destination, with the buyer handling import clearance and duty.' },
+      { t: 'HS code', d: 'The customs classification that sets duty and controls; wood charcoal sits in heading 4402, with national lines below it.' },
+      { t: 'SDS', d: 'Safety data sheet — the hazard, handling and transport information a carrier and importer need for the material.' },
+      { t: 'UN 1361', d: 'The UN number for charcoal, classified as a Class 4.2 substance liable to spontaneous combustion.' },
+      { t: 'IMDG Code', d: 'The international maritime dangerous goods code that governs sea transport of classified cargo such as charcoal.' },
+      { t: 'ISPM 15', d: 'The international standard for treating solid wood packaging to prevent pest transfer; marked pallets carry the IPPC stamp.' },
+      { t: 'EUDR', d: 'The EU deforestation regulation; whether a charcoal feedstock falls in scope is a determination for the importer and its counsel.' },
+      { t: 'GPSR', d: 'The EU General Product Safety Regulation, (EU) 2023/988, which sets product-safety and traceability duties for consumer goods.' },
+    ],
+  },
+];
+
+const allTerms = groups.flatMap((g) => g.terms);
+
+const jsonLd = [
+  breadcrumbJsonLd([
+    { name: 'Home', url: `${SITES.main}/` },
+    { name: 'Charcoal Glossary', url: canonical },
+  ]),
+  organizationJsonLd({
+    id: SITES.main,
+    name: 'Charcoal Hub',
+    description: site.description,
+  }),
+  webPageJsonLd({
+    id: canonical,
+    name: title,
+    description,
+    siteId: SITES.main,
+    mainEntityId: `${canonical}#glossary`,
+  }),
+  {
+    '@context': 'https://schema.org',
+    '@type': 'DefinedTermSet',
+    '@id': `${canonical}#glossary`,
+    name: 'Charcoal Glossary',
+    description,
+    url: canonical,
+    hasDefinedTerm: allTerms.map((t) => ({
+      '@type': 'DefinedTerm',
+      name: t.t,
+      description: t.d,
+      inDefinedTermSet: `${canonical}#glossary`,
+    })),
+  },
+];
+---
+
+<BaseLayout
+  site={site}
+  title={title}
+  description={description}
+  canonical={canonical}
+  jsonLd={jsonLd}
+  breadcrumbs={[{ name: 'Home', url: '/' }, { name: 'Charcoal Glossary', url: '/charcoal-glossary/' }]}
+>
+  <div class="page-title container">
+    <h1>Charcoal Glossary</h1>
+    <p class="lede">
+      The words that decide a charcoal order are not the words in the sales brochure. They are the
+      method names, the reporting bases, the document types and the shipping terms that make a
+      specification enforceable. These are the terms buyers ask about most, defined without the
+      sales gloss.
+    </p>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      {
+        groups.map((g) => (
+          <div>
+            <h2>{g.h2}</h2>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Term</th><th>What it means</th></tr>
+                </thead>
+                <tbody>
+                  {g.terms.map((t) => (
+                    <tr><td><strong>{t.t}</strong></td><td>{t.d}</td></tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        ))
+      }
+
+      <h2>Terms That Decide a Dispute</h2>
+      <div class="prose">
+        <p>
+          Four of these words do most of the work when an order goes wrong: <strong>basis</strong>,
+          <strong>method</strong>, <strong>lot</strong> and <strong>tolerance</strong>. A result
+          without a basis can be restated to look better or worse; a result without a method cannot be
+          reproduced; a COA without a lot cannot be tied to the shipment; and a tolerance without a
+          sampling rule cannot be enforced.
+        </p>
+        <p>
+          The network's <a href="/editorial-standards/">editorial and data standards</a> explain how
+          those words are applied to every record we publish. The
+          <a href={`${SITES.data}/specifications/`} target="_blank" rel="noopener">specification records</a>
+          define the eight metrics in more depth, and the
+          <a href={`${SITES.knowledge}/knowledge/how-to-read-a-chinese-charcoal-test-report/`} target="_blank" rel="noopener">test-report reading guide</a>
+          walks through a certificate line by line.
+        </p>
+        <p>
+          If a term in a supplier document is being used to make a claim, put it in the enquiry with
+          the document attached — the <a href="/request-quote/">quote request</a> asks for the
+          specification and the basis, and the <a href="/request-sample/">sample route</a> records
+          what you intend to test.
+        </p>
+      </div>
+
+      <div class="cta-banner">
+        <h2>Found a term that is not here?</h2>
+        <p>
+          Send it with the document it appeared in — if it changes how a specification is read, it
+          belongs in this list.
+        </p>
+        <a class="btn btn-primary" href="/contact/">Ask a Question →</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

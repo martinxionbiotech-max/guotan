@@ -1,0 +1,225 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../data/site-config';
+import { SITES } from '../lib/sites';
+import { breadcrumbJsonLd, organizationJsonLd, webPageJsonLd, faqPageJsonLd } from '../lib/seo';
+
+const canonical = `${SITES.main}/suppliers/`;
+const title = 'Charcoal Suppliers: How the Directory Works';
+const description =
+  'What the Charcoal Hub supplier directory publishes, what each verification status means, and the checks to run before treating a charcoal supplier as qualified.';
+
+const faqs = [
+  {
+    q: 'Are the suppliers in the directory verified?',
+    a: 'No supplier profile is currently Verified or Third-Party Verified. At the time of writing the directory holds eight supplier profiles: three are Supplier Reported, five are Unverified, and none has completed a document review or an independent report. A separate record for the operating entity exists for transparency and is excluded from supplier counts.',
+  },
+  {
+    q: 'Does a profile mean the supplier has been vetted?',
+    a: 'No. A profile records what could be sourced about a named company and labels each field by how it was established. It is a candidate to qualify, not a supplier you can rely on. The status badge describes the evidence behind the record, not the quality of the charcoal or the reliability of the company.',
+  },
+  {
+    q: 'Can I pay to appear in the directory?',
+    a: 'No. There is no paid placement, no ranking and no recommendation. Profiles are ordered by status strength and then alphabetically, and the directory states that this is not a ranking. A supplier cannot buy a stronger status; the only route is evidence.',
+  },
+  {
+    q: 'What would make a supplier Verified?',
+    a: 'A reliable, independently checkable source — a company registry record that matches the trading entity, a business licence or factory document reviewed against the profile, or an on-site check. A supplier’s own website, catalogue or storefront cannot support the status on its own.',
+  },
+  {
+    q: 'How do I qualify a charcoal supplier myself?',
+    a: 'Start with the legal entity and registry record, then the factory document, then a specification with named methods and bases, then a production-representative sample, then a pre-shipment inspection on the first order. Keep the records from each step; a supplier who cannot supply the document at one stage is unlikely to supply it at the next.',
+  },
+];
+
+const jsonLd = [
+  breadcrumbJsonLd([
+    { name: 'Home', url: `${SITES.main}/` },
+    { name: 'Charcoal Suppliers', url: canonical },
+  ]),
+  organizationJsonLd({
+    id: SITES.main,
+    name: 'Charcoal Hub',
+    description: site.description,
+  }),
+  webPageJsonLd({
+    id: canonical,
+    name: title,
+    description,
+    siteId: SITES.main,
+    mainEntityId: SITES.main,
+  }),
+  faqPageJsonLd({ id: `${canonical}#faq`, faqs }),
+];
+---
+
+<BaseLayout
+  site={site}
+  title={title}
+  description={description}
+  canonical={canonical}
+  jsonLd={jsonLd}
+  breadcrumbs={[{ name: 'Home', url: '/' }, { name: 'Charcoal Suppliers', url: '/suppliers/' }]}
+>
+  <div class="page-title container">
+    <h1>Charcoal Suppliers</h1>
+    <p class="lede">
+      The supplier directory is a record of what could be sourced about named companies — not a list
+      of approved vendors. This page explains what the directory holds, what each status means, and
+      what a buyer still has to check before placing an order.
+    </p>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <h2>What the Directory Contains</h2>
+      <div class="prose">
+        <p>
+          The <a href={`${SITES.manufacturer}/`} target="_blank" rel="noopener">manufacturer directory</a>
+          publishes one profile per named company, with the fields that could be sourced and a status
+          on each. At the time of writing it holds eight supplier profiles and one operator-entity
+          record. The operator record is the company behind this site; it is not a charcoal supplier
+          and is excluded from every supplier count.
+        </p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Status</th><th>Profiles</th><th>What it means</th><th>What it does not mean</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Verified</td><td class="spec-value">0</td><td>A reliable, independently checkable source or our own document review supports the field.</td><td>Not a quality grade or a recommendation.</td></tr>
+            <tr><td>Third-Party Verified</td><td class="spec-value">0</td><td>An accredited laboratory report or certification body supports the field.</td><td>Does not cover fields outside the report's scope.</td></tr>
+            <tr><td>Supplier Reported</td><td class="spec-value">3</td><td>The value was provided by the supplier about itself.</td><td>Not checked against a registry or a document.</td></tr>
+            <tr><td>Unverified</td><td class="spec-value">5</td><td>The field has not been checked against any source.</td><td>Unverified means unqualified — not “probably fine”.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="updated">
+        Live count as published on the directory index. It changes when a profile changes status; the
+        directory is the source, not this table. The four label definitions are set out in the
+        <a href={`${SITES.manufacturer}/verification/`} target="_blank" rel="noopener">verification model</a>.
+      </p>
+
+      <h2>What Each Status Means</h2>
+      <div class="prose">
+        <p>
+          The status describes the evidence behind a record, not the company's ability. <strong>Verified</strong>
+          means a field is supported by something independently checkable or by our own document review.
+          <strong>Supplier Reported</strong> means the value came from the supplier — an email, a form,
+          a datasheet, a website — and is labelled as self-reported wherever it appears.
+          <strong>Third-Party Verified</strong> means an accredited laboratory report or a certification
+          body supports that field, and only that field. <strong>Unverified</strong> means nobody has
+          checked it yet.
+        </p>
+        <p>
+          The distinction is not pedantry. “ISO 9001 certified”, “FDA approved” and “lab tested” are
+          routinely copied between companies that share a trading name, a template website or a
+          certificate scan. A status that names its evidence type is the only way a reader can tell
+          which of those claims has a document behind it.
+        </p>
+      </div>
+
+      <h2>Why No Supplier Is Verified Yet</h2>
+      <div class="prose">
+        <p>
+          Three profiles carry a reference beyond the supplier's own website: one public registry
+          record and two supplier-stated Indonesian business numbers. None carries a company document
+          on file, and none has been through an on-site check. The registry record is a real filing,
+          but the company behind it files as dormant — which is a fact about the filing, not evidence
+          of a working charcoal line.
+        </p>
+        <p>
+          That is the honest state. A directory that badges eight companies as “verified” after reading
+          their websites would be less useful than one that says zero. The route to a stronger status
+          is a business licence or factory document that matches the trading entity, or a traceable
+          third-party report — and we would rather wait for the document than fill the badge.
+        </p>
+      </div>
+
+      <h2>What a Profile Cannot Tell You</h2>
+      <div class="prose">
+        <ul>
+          <li><strong>Capacity</strong> — no plant output is published unless a supplier document supports it, and a capacity figure without an allocation describes equipment you may not have access to.</li>
+          <li><strong>Batch consistency</strong> — a datasheet describes a sample, not the run that will ship in six months.</li>
+          <li><strong>Certification scope</strong> — a certificate names a standard, a site and a scope; a profile can record that a document exists, not that it covers your product.</li>
+          <li><strong>Client list</strong> — references are not published, because a logo wall is not evidence and a named client has not consented to be used as one.</li>
+          <li><strong>Price and stock</strong> — charcoal is quoted per specification, packaging and volume; no price or availability is published anywhere in the network.</li>
+        </ul>
+      </div>
+
+      <h2>A Qualification Sequence That Leaves a Record</h2>
+      <div class="prose">
+        <p>
+          Whether you use the directory or find a supplier yourself, the sequence is the same. Each
+          step produces a document you can compare across candidates.
+        </p>
+        <ol>
+          <li><strong>Legal entity</strong> — registered name, number, address and the name on the quotation. Mismatches here invalidate everything downstream.</li>
+          <li><strong>Registry check</strong> — pull the company record from the relevant public registry and note its status, filing history and registered activity.</li>
+          <li><strong>Factory document</strong> — a business licence, production permit or factory audit that ties the entity to a physical line.</li>
+          <li><strong>Specification</strong> — ash, moisture, volatile matter and fixed carbon, each with a method and a basis, plus size tolerance and packaging.</li>
+          <li><strong>Sample</strong> — production-representative, tested in your own setup, with the results recorded against the specification.</li>
+          <li><strong>Batch consistency</strong> — a second sample from a different run; one good batch is a data point, not a capability.</li>
+          <li><strong>Pre-shipment inspection</strong> — quantity, packing, marking and a drawn sample checked before the container is sealed.</li>
+          <li><strong>Commercial terms</strong> — Incoterm, payment route, document set and the remedy if the lot fails the specification.</li>
+        </ol>
+        <p>
+          The main site's <a href="/manufacturing/">manufacturing page</a> describes the same
+          qualification path from the sourcing side, and the directory explains its
+          <a href={`${SITES.manufacturer}/how-we-qualify/`} target="_blank" rel="noopener">qualification rules</a>.
+        </p>
+      </div>
+
+      <h2>Red Flags Worth Acting On</h2>
+      <div class="prose">
+        <ul>
+          <li>A certificate whose company name, address or scope does not match the quotation.</li>
+          <li>A “food grade” or “FDA” claim with no standard, scope or issuing body named.</li>
+          <li>Refusal to send a production-representative sample, or a sample that cannot be traced to a batch.</li>
+          <li>A specification with numbers but no method or basis — ash “3%” means little without both.</li>
+          <li>A quote far outside the range other suppliers give for the same specification, with no explanation of what changed.</li>
+          <li>Pressure to pay outside a documented commercial route, or to skip an inspection.</li>
+          <li>Factory photographs that appear on several unrelated companies' sites.</li>
+          <li>A legal entity that cannot be found in any public registry.</li>
+        </ul>
+      </div>
+
+      <h2>What This Directory Will Not Do</h2>
+      <div class="prose">
+        <p>
+          It will not rank suppliers, sell placement, hide a status behind a logo, or convert a
+          storefront into a “verified” badge. It will not publish a capacity, certification or client
+          claim that no document supports. And it will not treat “we have a profile” as “we are
+          recommended” — the directory says the opposite on its own index, and this page repeats it
+          because the confusion is the main risk a directory creates.
+        </p>
+        <p>
+          If you are comparing candidates, use the profiles to build a shortlist and then run the
+          sequence above. If a supplier wants to correct a record, the
+          <a href="/contact/">contact route</a> takes corrections with a document; the
+          <a href="/editorial-standards/">editorial standards</a> explain how corrections are handled.
+        </p>
+      </div>
+
+      <h2>Supplier Questions</h2>
+      <div class="prose">
+        {faqs.map((f) => (
+          <div>
+            <h3>{f.q}</h3>
+            <p>{f.a}</p>
+          </div>
+        ))}
+      </div>
+
+      <div class="cta-banner">
+        <h2>Qualifying a supplier?</h2>
+        <p>
+          Send the specification, destination and volume — we will tell you which records exist, which
+          are pending and what a quotation can and cannot confirm.
+        </p>
+        <a class="btn btn-primary" href="/request-quote/">Request a Quote →</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

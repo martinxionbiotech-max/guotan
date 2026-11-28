@@ -1,0 +1,276 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../data/site-config';
+import { SITES } from '../lib/sites';
+import { breadcrumbJsonLd, organizationJsonLd, articleJsonLd, faqPageJsonLd } from '../lib/seo';
+
+const canonical = `${SITES.main}/coconut-shell-vs-bamboo-charcoal/`;
+const title = 'Coconut Shell vs Bamboo Charcoal';
+const description =
+  'Coconut shell and bamboo charcoal compared on the records that exist — ash, moisture, fixed carbon and the format gap that invalidates most comparisons.';
+
+const faqs = [
+  {
+    q: 'Is coconut shell charcoal better than bamboo charcoal?',
+    a: 'The records do not support a general answer. Coconut shell has more published size classes and a fuller specification record in our database; bamboo appears in cube, block and bar formats with supplier-declared ash and burn figures but no fixed-carbon value. Which is better depends on the format your appliance or retail pack needs and on the batch in front of you.',
+  },
+  {
+    q: 'Which burns longer, coconut or bamboo charcoal?',
+    a: 'Published figures cannot settle it. Our bamboo 40 mm block declares 2–3 hours; the coconut 25 mm cube declares about 60 minutes in user reports, with a supplier claim of up to 120 minutes. Those are different masses under different conditions. A 25 mm bamboo cube declares 90–120 minutes against the coconut cube, but neither figure comes from a controlled test on the same setup.',
+  },
+  {
+    q: 'Does coconut shell charcoal have lower ash?',
+    a: 'Not demonstrably from these records. The coconut 25 mm record declares ash at or below 3.5% with a 3.0% typical; the bamboo records declare 3.5–5% and 3.5–4.5%. The ranges overlap, all values are supplier-declared, and no independent test is published for either material.',
+  },
+  {
+    q: 'Why is fixed carbon missing for bamboo?',
+    a: 'The bamboo datasheets declare ash and moisture but not volatile matter or fixed carbon. Fixed carbon is calculated by difference — 100% minus moisture, volatile matter and ash on the same basis — so it cannot be derived when two of the three inputs are missing. The field stays pending rather than being estimated.',
+  },
+  {
+    q: 'Can I compare a coconut cube with a bamboo block?',
+    a: 'Only on the lines that are format-independent, such as ash or moisture on a stated basis. Burn time, ignition time and piece count are dominated by mass and geometry, so a 40 mm block and a 25 mm cube are not a material comparison. Compare like formats, with the same method and the same reporting basis.',
+  },
+];
+
+const jsonLd = [
+  breadcrumbJsonLd([
+    { name: 'Home', url: `${SITES.main}/` },
+    { name: 'Coconut Shell vs Bamboo Charcoal', url: canonical },
+  ]),
+  organizationJsonLd({
+    id: SITES.main,
+    name: 'Charcoal Hub',
+    description: site.description,
+  }),
+  articleJsonLd({
+    id: canonical,
+    headline: title,
+    description,
+    datePublished: '2026-11-28',
+    dateModified: '2026-11-28',
+  }),
+  faqPageJsonLd({ id: `${canonical}#faq`, faqs }),
+];
+---
+
+<BaseLayout
+  site={site}
+  title={title}
+  description={description}
+  canonical={canonical}
+  jsonLd={jsonLd}
+  breadcrumbs={[{ name: 'Home', url: '/' }, { name: 'Coconut Shell vs Bamboo Charcoal', url: '/coconut-shell-vs-bamboo-charcoal/' }]}
+>
+  <div class="page-title container">
+    <h1>Coconut Shell vs Bamboo Charcoal</h1>
+    <p class="lede">
+      Most comparisons of these two materials compare a cube with a block, a supplier claim with a
+      user report, or one laboratory basis with another. This page puts the published records side by
+      side, marks where the comparison is valid, and leaves the rest as a test you have to run.
+    </p>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <h2>What Is Actually Being Compared</h2>
+      <div class="prose">
+        <p>
+          Coconut shell charcoal and bamboo charcoal start from different feedstocks and usually reach
+          the market in different formats. Coconut shell is a by-product of coconut processing; the
+          shell is carbonised and the char is milled, mixed with a binder and pressed into cubes.
+          Bamboo is a crop; it is carbonised and formed into cubes, blocks or bars, often with a
+          similar binder route.
+        </p>
+        <p>
+          Both are natural (non-quick-light) products in the records we publish. Neither is automatically
+          “premium”. The material sets the starting chemistry and the typical density; the process —
+          carbonisation temperature, milling fineness, binder ratio, pressing pressure and drying —
+          sets most of what a buyer measures in the finished piece.
+        </p>
+      </div>
+
+      <h2>The Records Side by Side</h2>
+      <div class="prose">
+        <p>
+          These are the published records, not a laboratory comparison. Every value is supplier-declared;
+          the verification status on each record says so.
+        </p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Record</th><th>Format</th><th>Ash</th><th>Moisture</th><th>Fixed carbon</th><th>Burn time</th><th>Ignition</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Coconut 25 mm</td><td class="spec-value">25 mm cube</td><td>≤ 3.5% (typ. 3.0%)</td><td>≤ 5%</td><td>≥ 80%</td><td>~60 min user reports; supplier claims up to 120</td><td>8–12 min</td></tr>
+            <tr><td>Bamboo C25</td><td class="spec-value">25 mm cube</td><td>3.5–5%</td><td>&lt; 5%</td><td>Not declared</td><td>90–120 min</td><td>9–10 min</td></tr>
+            <tr><td>Bamboo SL470</td><td class="spec-value">40 × 40 × 30 mm block</td><td>3.5–5%</td><td>&lt; 5%</td><td>Not declared</td><td>2–3 h</td><td>9–10 min</td></tr>
+            <tr><td>Bamboo SI87</td><td class="spec-value">90 × 25 × 12 mm bar</td><td>3.5–4.5%</td><td>&lt; 5%</td><td>Not declared</td><td>90–110 min</td><td>35–45 s</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="updated">
+        Sources: the
+        <a href={`${SITES.data}/products/25mm-natural-coconut-shell-hookah-charcoal/`} target="_blank" rel="noopener">25 mm coconut record</a>
+        and the three
+        <a href={`${SITES.data}/products/`} target="_blank" rel="noopener">FireMax bamboo records</a>.
+        The coconut record cites ASTM methods for ash, moisture and fixed carbon; the bamboo datasheets
+        do not state a method. That difference alone limits how far the numbers can be compared.
+      </p>
+
+      <h2>The Format Confound</h2>
+      <div class="prose">
+        <p>
+          Put the burn-time column in order of mass and the pattern is obvious: the 40 × 40 × 30 mm
+          bamboo block declares 2–3 hours, the 25 mm bamboo cube declares 90–120 minutes, and the
+          coconut 25 mm cube declares about 60 minutes in user reports. The block is roughly three
+          times the volume of a 25 mm cube. Much of the burn-time difference is mass, not material.
+        </p>
+        <p>
+          The like-for-like pair is the two 25 mm cubes: bamboo declares 90–120 minutes and coconut
+          declares a user-reported 60 with a supplier claim up to 120. Even there, the coconut figure
+          mixes two sources — user reports and a supplier claim — while the bamboo figure is a
+          datasheet value. A controlled burn on the same burner, the same air conditions and the same
+          endpoint would be the only way to settle it, and the network publishes no such test.
+        </p>
+        <p>
+          The SI87 bar is a separate case again: 35–45 seconds to ignite because it is a silver-coated
+          bar format, not because bamboo ignites faster than coconut. Format and coating explain the
+          ignition figure; the material does not.
+        </p>
+      </div>
+
+      <h2>Ash: The Ranges Overlap</h2>
+      <div class="prose">
+        <p>
+          The coconut 25 mm record declares ash at or below 3.5%, with a 3.0% typical. The bamboo
+          records declare 3.5–5% for the cube and block and 3.5–4.5% for the bar. On those numbers
+          there is no clean winner: the ranges meet at 3.5%, and the coconut “typical” is a single
+          supplier's typical, not a market average.
+        </p>
+        <p>
+          Ash is also the metric most sensitive to the reporting basis. A dry-basis figure and an
+          as-received figure for the same material are different numbers, and neither datasheet should
+          be compared with the other until the basis is known. The
+          <a href={`${SITES.data}/specifications/ash-content/`} target="_blank" rel="noopener">ash definition</a>
+          and the <a href={`${SITES.testing}/tests/ash-content/`} target="_blank" rel="noopener">test method</a>
+          explain what has to travel with the value.
+        </p>
+      </div>
+
+      <h2>Fixed Carbon and the Missing Denominator</h2>
+      <div class="prose">
+        <p>
+          Fixed carbon is calculated by difference: 100% minus moisture, volatile matter and ash, all
+          on the same basis. The coconut record publishes all four inputs and a fixed carbon of at
+          least 80%. The bamboo datasheets publish ash and moisture but not volatile matter, so fixed
+          carbon cannot be derived — the gap is not a decision to withhold a number, it is arithmetic
+          that does not close.
+        </p>
+        <p>
+          This matters because fixed carbon is the closest single proxy for the glowing fraction of the
+          fuel. A bamboo product may well have a comparable or higher figure; the datasheet in front of
+          us does not say. A buyer comparing the two should ask for volatile matter and fixed carbon on
+          the bamboo side before treating the coconut figure as an advantage.
+        </p>
+      </div>
+
+      <h2>Density, Heat and the Claim to Check</h2>
+      <div class="prose">
+        <p>
+          “Coconut shell is denser” is one of the most repeated claims in the category. Our records do
+          not contain a measured particle or bulk density for either material, so the claim cannot be
+          confirmed from them. Density depends on the feedstock, the carbonisation yield, the binder
+          ratio and the pressing pressure as much as on the species.
+        </p>
+        <p>
+          Density is measurable, and the
+          <a href={`${SITES.testing}/tests/density/`} target="_blank" rel="noopener">density method</a>
+          sets out how. Until both materials are measured on the same basis, the honest position is
+          that density is a per-product question, not a per-material fact. The same caution applies to
+          calorific value: the coconut record declares 7,000–7,500 kcal/kg by ASTM D5865; the bamboo
+          records carry no calorific value at all, and one earlier datasheet used a bare “J” with no
+          multiplier, which is why the field is pending rather than converted.
+        </p>
+      </div>
+
+      <h2>Odour and the Sensory Gap</h2>
+      <div class="prose">
+        <p>
+          Both materials are described as odourless in their supplier documentation — the coconut
+          record leaves the field pending because the public listing makes no odour claim, while the
+          bamboo datasheets assert “odorless”. A datasheet assertion is not a sensory test. Odour is
+          judged by lighting the product in the buyer's own setup, and the
+          <a href={`${SITES.knowledge}/knowledge/charcoal-odor-and-ignition/`} target="_blank" rel="noopener">odour and ignition guide</a>
+          explains why the check is sample-based.
+        </p>
+      </div>
+
+      <h2>Supply, Format and What Each Material Is Good For</h2>
+      <div class="prose">
+        <p>
+          Coconut shell's strength in our records is standardisation: three hookah size classes with
+          published piece counts, a 1 kg retail box, a declared MOQ of one tonne on stock packaging
+          and one 20 ft container for printed boxes. That is a retail-cube supply chain.
+        </p>
+        <p>
+          Bamboo's strength is format range: cubes, a 40 mm block and a 90 mm bar, packed in 10–12 kg
+          cartons. The records do not declare an MOQ or a private-label option, so those are enquiry
+          items. For a buyer who needs a large-format piece or a bar, bamboo is the format that exists;
+          for a standard hookah cube programme, coconut has the deeper record.
+        </p>
+        <p>
+          Neither record supports a BBQ recommendation. The
+          <a href="/products/bbq-charcoal/">BBQ category</a> is still open, with no verified supplier
+          record, and a hookah cube is the wrong geometry for a grill bed.
+        </p>
+      </div>
+
+      <h2>How to Compare Them Properly</h2>
+      <div class="prose">
+        <ol>
+          <li><strong>Fix the format first</strong> — compare a cube with a cube, a block with a block. If the formats differ, compare only ash, moisture and fixed carbon on a stated basis.</li>
+          <li><strong>Demand the method and the basis</strong> — a number without either is not a specification; ASTM, ISO and GB/T methods are not interchangeable.</li>
+          <li><strong>Ask both suppliers for the same four fields</strong> — moisture, volatile matter, ash and fixed carbon, plus the calculated fixed carbon. If one side cannot supply volatile matter, the comparison stops there.</li>
+          <li><strong>Measure density and piece mass yourself</strong> — ten pieces and a caliper take minutes and close the biggest gap in the published data.</li>
+          <li><strong>Run a burn test on your own equipment</strong> — same burner, same air, same endpoint, recorded. That result outranks every datasheet in this table.</li>
+        </ol>
+        <p>
+          The knowledge hub sets out the full
+          <a href={`${SITES.knowledge}/knowledge/how-to-compare-coconut-shell-charcoal/`} target="_blank" rel="noopener">comparison routine</a>,
+          and the <a href={`${SITES.knowledge}/knowledge/25mm-vs-26mm-charcoal/`} target="_blank" rel="noopener">25 mm vs 26 mm article</a>
+          shows how much changes within one material when only the size moves.
+        </p>
+      </div>
+
+      <div class="callout-pending">
+        <span class="callout-title">Data pending — no controlled cross-material test</span>
+        <p>
+          The network holds no head-to-head burn, density or emissions test between coconut shell and
+          bamboo charcoal. Every figure on this page is a supplier-declared record, and the bamboo
+          fixed-carbon and calorific fields remain open. Treat the comparison as a map of what to
+          verify, not as a verdict.
+        </p>
+      </div>
+
+      <h2>Comparison Questions</h2>
+      <div class="prose">
+        {faqs.map((f) => (
+          <div>
+            <h3>{f.q}</h3>
+            <p>{f.a}</p>
+          </div>
+        ))}
+      </div>
+
+      <div class="cta-banner">
+        <h2>Comparing two specifications?</h2>
+        <p>
+          Send both datasheets with their methods and bases — we will mark what is comparable, what is
+          missing, and what a sample test would settle.
+        </p>
+        <a class="btn btn-primary" href="/request-quote/">Request a Quote →</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
