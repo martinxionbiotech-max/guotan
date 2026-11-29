@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { site } from '../data/site-config';
+import { CONTAINER_LOAD_BASES as LOADS, CONTAINER_LOAD_REFERENCE } from '../data/container-loads';
 import { SITES } from '../lib/sites';
 import { articleJsonLd, breadcrumbJsonLd, faqPageJsonLd } from '../lib/seo';
 
@@ -389,15 +390,35 @@ const jsonLd = [
             <tr><td>Retail packs</td><td>1 / 1.2 / 2 / 10 kg</td><td>Supplier-declared</td></tr>
             <tr><td>Inner box</td><td>1 kg moisture-resistant colour box, 72 cubes</td><td>Supplier-declared</td></tr>
             <tr><td>Master carton</td><td>10 kg or 20 kg, customer-specified</td><td>Supplier-declared</td></tr>
-            <tr><td>20′ GP load</td><td>Approx. 14.4 tonnes</td><td>Supplier-declared</td></tr>
-            <tr><td>40′ HQ load</td><td>Approx. 23.4 tonnes</td><td>Supplier-declared</td></tr>
             <tr><td>OEM lead time</td><td>15–25 days after artwork approval</td><td>Supplier-declared</td></tr>
           </tbody>
         </table>
       </div>
       <p class="meta-line">
-        These are one supplier’s terms, not an industry standard. Container weights are nominal and
-        depend on packing density and carton configuration.
+        These are one supplier’s terms, not an industry standard. Container weights are shown
+        separately below, because the tonnage moves with the packaging basis.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Container load basis</th><th>20′ GP</th><th>40′ HQ</th><th>Status</th></tr>
+          </thead>
+          <tbody>
+            {LOADS.map((row) => (
+              <tr>
+                <td>{row.basis}</td>
+                <td>≈ {row.twentyFt}</td>
+                <td>≈ {row.fortyFt}</td>
+                <td>{row.status}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="meta-line">
+        Nominal planning figures, not commitments. The <a href={CONTAINER_LOAD_REFERENCE}>export
+        page</a> explains why the three bases differ; the load plan for an order is built from the
+        packed unit and the forwarder’s limits.
       </p>
       <div class="prose">
         <p>

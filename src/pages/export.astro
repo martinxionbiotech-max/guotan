@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { site } from '../data/site-config';
+import { CONTAINER_LOAD_BASES } from '../data/container-loads';
 import { SITES } from '../lib/sites';
 import { breadcrumbJsonLd, organizationJsonLd, serviceJsonLd, faqPageJsonLd } from '../lib/seo';
 
@@ -354,7 +355,7 @@ const jsonLd = [
         </p>
       </div>
 
-      <h2>The Loading Plan: Weight, Volume and Packaging</h2>
+      <h2 id="loading-plan">The Loading Plan: Weight, Volume and Packaging</h2>
       <div class="prose">
         <p>
           Charcoal is a volume-constrained cargo. It cubes out before it weighs out, which means the
@@ -374,24 +375,14 @@ const jsonLd = [
             <tr><th>Basis</th><th>20 ft</th><th>40 ft HQ</th><th>Status</th></tr>
           </thead>
           <tbody>
-            <tr>
-              <td>Coconut shell briquettes, full retail packaging</td>
-              <td class="spec-value">~17–18.5 t</td>
-              <td class="spec-value">~25–26 t</td>
-              <td class="spec-value">Reported industry range, floor-stuffed</td>
-            </tr>
-            <tr>
-              <td>Coconut shell briquettes, bulk packaging</td>
-              <td class="spec-value">~19.5–20 t</td>
-              <td class="spec-value">~26–28 t</td>
-              <td class="spec-value">Reported industry range, floor-stuffed</td>
-            </tr>
-            <tr>
-              <td>Earlier planning figure used in this network</td>
-              <td class="spec-value">~14.4 t</td>
-              <td class="spec-value">~23.4 t</td>
-              <td class="spec-value">One public supplier figure, denser pack and conservative method</td>
-            </tr>
+            {CONTAINER_LOAD_BASES.map((row) => (
+              <tr>
+                <td>{row.basis}</td>
+                <td class="spec-value">~{row.twentyFt}</td>
+                <td class="spec-value">~{row.fortyFt}</td>
+                <td class="spec-value">{row.status}</td>
+              </tr>
+            ))}
           </tbody>
         </table>
       </div>

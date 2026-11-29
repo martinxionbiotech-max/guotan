@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { site } from '../data/site-config';
+import { CONTAINER_LOAD_BASES as LOADS, CONTAINER_LOAD_REFERENCE } from '../data/container-loads';
 import { SITES } from '../lib/sites';
 import { articleJsonLd, breadcrumbJsonLd, faqPageJsonLd } from '../lib/seo';
 
@@ -263,8 +264,7 @@ const jsonLd = [
         <p>
           Compare the production sample on objective fields first — dimension, mass, count, print —
           and on moisture and burn only with the protocol you wrote. A comparison that starts with
-          “these look different” ends in a negotiation; one that starts with caliper readings ends in
-          a number.
+          caliper readings ends in a number, not a negotiation.
         </p>
         <p>
           Sampling is also where you decide whether the product deserves print. A neutral box and a
@@ -285,15 +285,18 @@ const jsonLd = [
         <p>
           Public supplier listings commonly describe roughly one tonne for stock packaging and a full
           20 ft container once boxes are printed
-          <span class="badge badge-muted">Industry reference</span>. Treat those as patterns: the
-          binding figure is in your quotation and moves with box size, board grade, print colours and
-          the factory's schedule.
+          <span class="badge badge-muted">Industry reference</span>; the binding figure is in your
+          quotation.
         </p>
         <p>
-          Container arithmetic explains part of the jump. Retail boxes cube out before they weigh out,
-          so a printed pack loads fewer tonnes than bulk bags. Indicative figures for coconut shell
-          hookah charcoal are about 14.4 tonnes in a 20 ft container and 23.4 tonnes in a 40 ft
-          high-cube <span class="badge badge-muted">Industry reference</span>; the
+          Retail boxes cube out before they weigh out. For coconut shell hookah charcoal the
+          supplier-declared figure on the 25&nbsp;mm record is about {LOADS[2].twentyFt} in a 20 ft
+          container and {LOADS[2].fortyFt} in a 40 ft high-cube — a denser retail pack loaded
+          conservatively <span class="badge badge-muted">Supplier-declared</span>. Reported industry
+          ranges for floor-stuffed loads are about {LOADS[0].twentyFt} / {LOADS[0].fortyFt} for retail
+          packaging and {LOADS[1].twentyFt} / {LOADS[1].fortyFt} for bulk
+          <span class="badge badge-muted">Industry reference</span>. The
+          <a href={CONTAINER_LOAD_REFERENCE}>export page</a> compares the three bases; the
           <a href={`${SITES.knowledge}/knowledge/charcoal-container-loading/`} target="_blank" rel="noopener">container loading guide</a>
           covers the variables.
         </p>

@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { site } from '../../data/site-config';
+import { CONTAINER_LOAD_BASES as LOADS, CONTAINER_LOAD_REFERENCE } from '../../data/container-loads';
 import { SITES } from '../../lib/sites';
 import { breadcrumbJsonLd, faqPageJsonLd, productJsonLd } from '../../lib/seo';
 
@@ -270,9 +271,13 @@ const jsonLd = [
           commercially: a mixed pallet means several carton specifications, barcodes and artworks.
         </p>
         <p>
-          Loading is declared at roughly 14.4 tonnes for a 20′ GP and 23.4 tonnes for a 40′ HQ on the
-          natural cube record. Treat those as nominal — packing density, carton size and palletisation
-          change the real figure. Confirm the load plan before booking freight.
+          The natural cube record declares roughly {LOADS[2].twentyFt} for a 20′ GP and
+          {LOADS[2].fortyFt} for a 40′ HQ — a denser retail pack loaded conservatively. Reported
+          industry ranges for floor-stuffed loads run about {LOADS[0].twentyFt} / {LOADS[0].fortyFt}
+          for full retail packaging and {LOADS[1].twentyFt} / {LOADS[1].fortyFt} for bulk packaging.
+          Treat all three as nominal: packing density, carton size and palletisation change the real
+          figure. The <a href={CONTAINER_LOAD_REFERENCE}>export page</a> compares the bases; confirm
+          the load plan before booking freight.
         </p>
         <p>
           <a href="/packaging/">Packaging services →</a> ·

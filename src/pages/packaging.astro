@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { site } from '../data/site-config';
+import { CONTAINER_LOAD_BASES as LOADS, CONTAINER_LOAD_REFERENCE } from '../data/container-loads';
 import { SITES } from '../lib/sites';
 import { breadcrumbJsonLd, organizationJsonLd, serviceJsonLd, faqPageJsonLd } from '../lib/seo';
 
@@ -205,11 +206,15 @@ const jsonLd = [
       <div class="prose">
         <p>
           Packaging sets how much charcoal fits a container, and freight is charged on the space and
-          weight you use. As a planning reference drawn from public supplier data for coconut shell
-          hookah charcoal, a 20 ft container loads approximately <strong>14.4 tonnes</strong> and a
-          40 ft high-cube approximately <strong>23.4 tonnes</strong> — but retail-packaged and
-          palletised loads load lighter than bulk-stuffed loads, because boxes and pallets consume
-          volume.
+          weight you use. A tonnage means nothing without its packaging basis, so this page uses the
+          same three bases as the <a href={CONTAINER_LOAD_REFERENCE}>export page</a>. Full retail
+          packaging, floor-stuffed, is reported at about <strong>{LOADS[0].twentyFt}</strong> in a 20 ft
+          and <strong>{LOADS[0].fortyFt}</strong> in a 40 ft high-cube; bulk packaging at about
+          <strong>{LOADS[1].twentyFt}</strong> and <strong>{LOADS[1].fortyFt}</strong>. The
+          supplier-declared figure on the 25&nbsp;mm coconut record is approximately
+          <strong>{LOADS[2].twentyFt}</strong> and <strong>{LOADS[2].fortyFt}</strong>, reflecting a
+          denser retail pack and a conservative loading method. Retail-packaged and palletised loads
+          load lighter than bulk-stuffed loads because boxes and pallets consume volume.
         </p>
         <p>
           That is the trade-off in one line: bulk packing lowers freight per tonne and removes shelf

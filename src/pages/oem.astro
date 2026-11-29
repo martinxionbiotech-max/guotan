@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { site } from '../data/site-config';
+import { CONTAINER_LOAD_BASES as LOADS, CONTAINER_LOAD_REFERENCE } from '../data/container-loads';
 import { SITES } from '../lib/sites';
 import { breadcrumbJsonLd, organizationJsonLd, serviceJsonLd, faqPageJsonLd } from '../lib/seo';
 
@@ -287,10 +288,13 @@ const jsonLd = [
       <div class="prose">
         <p>
           OEM volume is usually discussed in containers because the tooling and print steps make small
-          runs expensive per unit. As a public planning reference, a 20 ft container of coconut shell
-          hookah charcoal loads at roughly 14.4 tonnes and a 40 ft high-cube at roughly 23.4 tonnes
-          before retail packaging and pallets take their share of the volume. Those figures describe
-          the cargo, not a quotation.
+          runs expensive per unit. As a public planning reference, the supplier-declared figure on the
+          25&nbsp;mm coconut record is roughly {LOADS[2].twentyFt} in a 20 ft container and
+          {LOADS[2].fortyFt} in a 40 ft high-cube — a denser retail pack loaded conservatively.
+          Floor-stuffed loads are reported at about {LOADS[0].twentyFt} / {LOADS[0].fortyFt} for full
+          retail packaging and {LOADS[1].twentyFt} / {LOADS[1].fortyFt} for bulk packaging. The
+          <a href={CONTAINER_LOAD_REFERENCE}>export page</a> shows the three bases together. Those
+          figures describe the cargo, not a quotation.
         </p>
         <p>
           Lead time splits into two parts that are often conflated: tooling and sampling, then
