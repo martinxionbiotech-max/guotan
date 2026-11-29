@@ -1,9 +1,9 @@
 # Charcoal Hub — Nightly Progress
 
 Last updated: 2026-11-29
-Current: N20
-Next: N21 — container-tonnage consistency pass across main-site pages
-Status: N20 complete; 30 indexable pages; extended queue closed
+Current: N21
+Next: N22 — network close-out audit: KPI table against current builds, blocked items listed
+Status: N21 complete; container tonnage consistent across 9 main-site pages
 
 ## Completed
 
@@ -29,6 +29,7 @@ Status: N20 complete; 30 indexable pages; extended queue closed
 | N18 | Testing gateway (queue extension) | 2026-11-26 | `787ad15` | 26 pages | `/testing/` 370 → 1,622 visible `<main>` words, 6 content H2 plus FAQ and CTA, 1 H1, title 57, description 141. Rebuilt from a six-card list into the testing-document gateway: method reference vs supplier datasheet vs test report/COA and what each can prove; the six core metrics with the method and basis that must travel with each figure; four request types (method reference, specification review, sampling/testing scope, pre-shipment inspection) with what to send; an eight-field COA reading table and five named failure patterns; and an explicit scope box (not a laboratory, no accreditation, 0 published reports). WebPage + BreadcrumbList + Organization + FAQPage (4 questions matching visible text); no Offer, price or availability. Links testing `/tests/`, `/methods-vs-reports/`, `/reports/`; `/request-quote/` and `/request-sample/` once each. |
 | N19 | Request quote + sample pages (queue extension) | 2026-11-28 | `4b011fa` | 26 pages | `/request-quote/` 275 → 1,878 visible `<main>` words and `/request-sample/` 85 → 1,825; 9 H2 each, 1 H1; quote covers the eight elements a quotation must state, unit-of-quote table, seven comparability breaks and what will not be quoted; sample covers what a sample can prove, four sample types, eight field checks and terms confirmed per request. No lead time, sample price or freight rate published. |
 | N20 | Main-site page-count review | 2026-11-29 | `c56f92f` | 31 pages / 30 indexable | Added five reference pages with real query intent and an existing evidence base: `/charcoal-cube-sizes/` (1,759 words), `/applications/` (1,442), `/suppliers/` (1,390), `/coconut-shell-vs-bamboo-charcoal/` (1,696) and `/charcoal-glossary/` (1,322). 25 → 30 indexable pages, 30 sitemap URLs. No price, stock, certificate, client or capacity claim added; the open fields (26/27 mm chemistry, bamboo fixed carbon, BBQ supplier records, size tolerances, supplier documents) are stated as open. Details: `docs/page-count-review-2026-11.md`. |
+| N21 | Container-tonnage consistency pass | 2026-11-29 | `7a115a4` | 31 pages / 30 indexable | Moved the three published load bases into `src/data/container-loads.ts` (retail floor-stuffed 17–18.5 t / 25–26 t; bulk floor-stuffed 19.5–20 t / 26–28 t; denser retail pack 14.4 t / 23.4 t) and made `/export/` render from it, with an `#loading-plan` anchor for inbound links. The eight other pages that quoted 14.4 t / 23.4 t — `/manufacturing/`, `/oem/`, `/private-label/`, `/packaging/`, the private-label pillar, the coconut guide, and both coconut and hookah product pages — now state each figure with its packaging basis and status, and link the canonical table. No number deleted; no new tonnage invented. |
 ## Partial / Blocked
 
 | Night | Task | Reason | Next action |
@@ -275,6 +276,17 @@ Status: N20 complete; 30 indexable pages; extended queue closed
 - Internal links: footer gains five links; homepage product-database section gains four reference cards; products hub, coconut and hookah product pages, manufacturing and the knowledge gateway link the new pages; all five pages link `/request-quote/` and the glossary and applications pages link `/request-sample/`.
 - `llms.txt` now lists the five new pages.
 
+## N21 verification detail
+
+- `npm run build` (guotan) → 31 pages (30 indexable + 404); markdown negotiation 30 generated / 1 skipped (404). `npm run check:links` → 31 pages, 1,501 internal links, 0 broken. `npm run audit:network` → all five sites pass: main 31 pages / 30 indexable / 30 sitemap / max title 57 / max desc 160.
+- Single source of truth: new `src/data/container-loads.ts` holds the three bases and the canonical anchor `/export/#loading-plan`. `/export/` renders its table from the module; the anchor was added to the loading-plan H2 so every inbound link lands on the table rather than the page top.
+- Bases, exactly as published: full retail packaging floor-stuffed 17–18.5 t (20 ft) / 25–26 t (40 ft HQ), reported industry range; bulk packaging floor-stuffed 19.5–20 t / 26–28 t, reported industry range; denser retail pack, conservative loading 14.4 t / 23.4 t, public supplier planning figure (the supplier-declared value on the 25 mm natural coconut record).
+- Pages aligned: `/manufacturing/` (2,630 visible words), `/oem/` (2,685), `/private-label/` (2,219), `/packaging/` (1,986), `/private-label-oem-charcoal-guide/` (3,500), `/coconut-shell-charcoal-guide/` (3,448), `/products/hookah-charcoal/` (2,005), `/products/coconut-shell-charcoal/` (2,040). Every figure in these pages now carries its packaging basis and status in the same sentence or table row.
+- No value deleted: `14.4` still appears on all nine pages that carried it; the export page keeps the explanatory line that the gap between 14.4 and 20 tonnes is packaging and loading arithmetic, not an error in either source.
+- The coconut guide and coconut product page moved container loads out of the MOQ/packaging table into a separate three-row table (basis → 20 ft → 40 ft HQ → status), so a supplier-declared MOQ and a reported industry range are no longer stacked in one status column.
+- Metadata unchanged on all nine pages: title ≤60, description ≤160, one H1 (audit gate passes for the whole site). No Offer, price, availability, certificate, capacity or client claim was added.
+- `/private-label-oem-charcoal-guide/` was trimmed from 3,547 to 3,500 visible words after the new basis detail pushed it over the N7 range: removed one restatement clause and one redundant comparison sentence, no section or table dropped.
+
 ## Extended queue (opened 2026-11-22)
 
 The 12-night queue is closed. The plan's remaining measurable gap is the commercial-page depth KPI (`<600 words → 0`) and the 25 vs 30–35 indexable-page target. This extension takes one page per night and does not add thin pages to move the count.
@@ -289,7 +301,7 @@ The 12-night queue is closed. The plan's remaining measurable gap is the commerc
 | N18 | `/testing/` gateway | 370 → 1,622 | done — method vs datasheet vs report, what must travel with each core metric, four request types, eight-field COA reading table with five failure patterns, scope box; links testing `/tests/`, `/methods-vs-reports/`, `/reports/` |
 | N19 | `/request-quote/` + `/request-sample/` | 275 / 85 → 1,878 / 1,825 | done — quote: eight elements a quotation must state, what to send, unit-of-quote table, seven comparability breaks, what we will not quote, six-step request path; sample: what a sample can and cannot prove, four sample types, eight field checks, sample terms confirmed per request; no lead time published |
 | N20 | Main-site page-count review | 25 → 30–35 | done — 25 → 30 indexable; five reference pages (sizes, applications, suppliers, comparison, glossary); 1,322–1,759 words each; no filler page added |
-| N21 | Container-tonnage consistency pass | six main-site pages cite 14.4 t / 23.4 t without the packaging basis | align to the three bases already shown on `/export/`; label each figure; no deletion of the 14.4 t number |
+| N21 | Container-tonnage consistency pass | eight pages cite 14.4 t / 23.4 t without the packaging basis | done — shared `src/data/container-loads.ts`; `/export/#loading-plan` is the canonical three-basis table; all eight other pages label each figure by basis and link it |
 
 Each night still follows the rules: one unit, build, link check, audit gate, commit, push, update this file. If a unit cannot meet the acceptance without inventing a fact, record it as `partial` and stop.
 
@@ -306,7 +318,7 @@ Each night still follows the rules: one unit, build, link check, audit gate, com
 
 - `/packaging/` is a specification page, not a price list. Only the 1 kg box and 10 kg pack carry data records, both supplier-declared; board grades, liner specifications and carton dimensions stay pending until a supplier document exists. When a dieline or board certificate arrives, add the record to `data.guotan/src/content/packaging/` first, then cite it from the page — do not type a specification into the marketing copy.
 
-- Container tonnage is now stated on three different bases across the network: the knowledge guide reports 17–18.5 t (retail) and 19.5–20 t (bulk) per 20 ft, while six main-site pages still cite 14.4 t / 23.4 t as though it were the single figure. N17 showed all three side by side on `/export/` and explained the packaging basis; the other pages should be aligned the next time each is touched, or the network will look like it contradicts itself. Do not delete the 14.4 t figure — it is a real public supplier planning number — label it as one basis.
+- Container tonnage is a three-basis table owned by `src/data/container-loads.ts` and published at `/export/#loading-plan`. Do not type a tonnage into page copy again: import the module, name the basis, and link the table. Do not delete the 14.4 t / 23.4 t figure — it is the supplier-declared number on the 25 mm record, a denser pack loaded conservatively — and do not present it as the single industry figure. The knowledge guide's 17–18.5 t (retail) and 19.5–20 t (bulk) ranges are the same two reported bases.
 
 - No supplier profile is `Verified` or `Third-Party Verified`. The next upgrade requires an actual document review (business licence, factory document) or a traceable third-party report for a named supplier — a storefront or a supplier's own website cannot support either status.
 - The PT Coco and Yaparacoal NIB numbers are supplier-stated only. The Indonesian registry (AHU/OSS) was not queried; verify the numbers there before moving either profile off `Supplier Reported`.
