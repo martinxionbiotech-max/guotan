@@ -1,9 +1,9 @@
 # Charcoal Hub — Nightly Progress
 
-Last updated: 2026-11-29
-Current: N21
-Next: N22 — network close-out audit: KPI table against current builds, blocked items listed
-Status: N21 complete; container tonnage consistent across 9 main-site pages
+Last updated: 2026-11-30
+Current: N22
+Next: N23 — `/knowledge/` gateway rebuild (192 → 800–1,000 words); every other open item is evidence-gated
+Status: N22 complete; network close-out audit passed — 128 pages, 123 indexable, 5,660 links, 0 failures
 
 ## Completed
 
@@ -30,11 +30,23 @@ Status: N21 complete; container tonnage consistent across 9 main-site pages
 | N19 | Request quote + sample pages (queue extension) | 2026-11-28 | `4b011fa` | 26 pages | `/request-quote/` 275 → 1,878 visible `<main>` words and `/request-sample/` 85 → 1,825; 9 H2 each, 1 H1; quote covers the eight elements a quotation must state, unit-of-quote table, seven comparability breaks and what will not be quoted; sample covers what a sample can prove, four sample types, eight field checks and terms confirmed per request. No lead time, sample price or freight rate published. |
 | N20 | Main-site page-count review | 2026-11-29 | `c56f92f` | 31 pages / 30 indexable | Added five reference pages with real query intent and an existing evidence base: `/charcoal-cube-sizes/` (1,759 words), `/applications/` (1,442), `/suppliers/` (1,390), `/coconut-shell-vs-bamboo-charcoal/` (1,696) and `/charcoal-glossary/` (1,322). 25 → 30 indexable pages, 30 sitemap URLs. No price, stock, certificate, client or capacity claim added; the open fields (26/27 mm chemistry, bamboo fixed carbon, BBQ supplier records, size tolerances, supplier documents) are stated as open. Details: `docs/page-count-review-2026-11.md`. |
 | N21 | Container-tonnage consistency pass | 2026-11-29 | `7a115a4` | 31 pages / 30 indexable | Moved the three published load bases into `src/data/container-loads.ts` (retail floor-stuffed 17–18.5 t / 25–26 t; bulk floor-stuffed 19.5–20 t / 26–28 t; denser retail pack 14.4 t / 23.4 t) and made `/export/` render from it, with an `#loading-plan` anchor for inbound links. The eight other pages that quoted 14.4 t / 23.4 t — `/manufacturing/`, `/oem/`, `/private-label/`, `/packaging/`, the private-label pillar, the coconut guide, and both coconut and hookah product pages — now state each figure with its packaging basis and status, and link the canonical table. No number deleted; no new tonnage invented. |
+| N22 | Network close-out audit | 2026-11-30 | `5810d04` | 128 pages / 123 indexable (all five sites) | Fresh builds of all five repos, then `npm run audit:network`: 123 indexable pages, 123 sitemap URLs, 5,660 internal + cross-site links, 0 failures; every page one H1, title ≤60 (max 59), description ≤160 (max 160); no `price` / `availability` / `InStock` anywhere. Main site 30 indexable, 51,947 visible words, average 1,732; 4 pillars 3,388–3,474, 5 service pages 1,939–3,111, 4 product pages 1,648–1,979, lowest commercial page 1,422. Data 7 records with 92 labelled blank fields (84 pending, 8 not applicable); manufacturer 8 supplier profiles (3 Supplier Reported / 5 Unverified / 0 Verified) with 3 document references, only 1 publicly checkable; testing methods-only with 0 reports; knowledge 24 articles in 4 clusters (7/7/5/5). `www` → apex 301 verified live including a deep path, closing the N1 deployment TODO. Details: `docs/network-closeout-2026-11.md`. |
 ## Partial / Blocked
 
 | Night | Task | Reason | Next action |
 |---|---|---|---|
-| — | — | No open blocker from the 12-night queue. | — |
+| — | None | No night was left partial. Open evidence items — 26/27 mm chemistry, bamboo calorific unit, BBQ record, packaging board specification, supplier registry checks, testing report — are listed in `docs/network-closeout-2026-11.md` §6. | Upgrade the source record when a document arrives; never type the value into page copy first. |
+
+## N22 verification detail
+
+- Builds: main 31 pages, data 31, manufacturer 15, testing 18, knowledge 33 — 128 total, 123 indexable after the five 404s.
+- `npm run audit:network` → `main pages 31 | indexable 30 | sitemap 30 | links 1880`, data `31/30/30/1674`, manufacturer `15/14/14/346`, testing `18/17/17/520`, knowledge `33/32/32/1240`; `All checks passed. ✔`
+- Metadata: highest title 59 (data site), highest description 160 (main, manufacturer, knowledge); one H1 on every indexable page; no duplicate title/description within a site.
+- Links: 5,660 checked against the sibling `dist` trees, 0 broken. `data.guotan` → `npm run check:data` → `Data quality gate passed. ✔`
+- Words (visible `<main>`, same counter as N4–N7): main 51,947 / 30 = 1,732; knowledge 26,962 / 32 = 843; testing 11,191 / 17 = 658; data 15,087 / 30 = 503; manufacturer 5,889 / 14 = 421. Network 111,076 / 123 = 903.
+- KPI result: 13 of 14 met. The one partial is manufacturer evidence — 3 of 8 supplier profiles name a document, but only Hongqiang's Companies House record is publicly checkable; the PT Coco and Yaparacoal NIB numbers are supplier-stated and unqueried.
+- Live check: `https://chinacharcoalhub.com/` 200; `http://chinacharcoalhub.com/` 301 → https; `https://www.chinacharcoalhub.com/export/` 301 → `https://chinacharcoalhub.com/export/`. Live homepage description and `/private-label/` Service schema match the build, so the deployment is current.
+- Main-site pages under 600 words: `/contact/` 566, `/privacy/` 371, `/terms/` 313, `/knowledge/` 192. The first three are trust/legal pages; `/knowledge/` is the only thin gateway and becomes N23.
 
 ## N2 verification detail
 
