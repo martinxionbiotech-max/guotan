@@ -1,9 +1,9 @@
 # Charcoal Hub — Nightly Progress
 
-Last updated: 2026-11-30
-Current: N22
-Next: N23 — `/knowledge/` gateway rebuild (192 → 800–1,000 words); every other open item is evidence-gated
-Status: N22 complete; network close-out audit passed — 128 pages, 123 indexable, 5,660 links, 0 failures
+Last updated: 2026-12-02
+Current: N23
+Next: No queued content unit — every remaining open item is evidence-gated (see `docs/network-closeout-2026-11.md` §6). Next run: verify the live deployment of N23, re-run `audit:network`, and take a new unit only if one is queued.
+Status: N23 complete; `/knowledge/` 192 → 977 words, 31 pages built / 30 indexable, 1,499 internal links, network audit clean
 
 ## Completed
 
@@ -31,11 +31,23 @@ Status: N22 complete; network close-out audit passed — 128 pages, 123 indexabl
 | N20 | Main-site page-count review | 2026-11-29 | `c56f92f` | 31 pages / 30 indexable | Added five reference pages with real query intent and an existing evidence base: `/charcoal-cube-sizes/` (1,759 words), `/applications/` (1,442), `/suppliers/` (1,390), `/coconut-shell-vs-bamboo-charcoal/` (1,696) and `/charcoal-glossary/` (1,322). 25 → 30 indexable pages, 30 sitemap URLs. No price, stock, certificate, client or capacity claim added; the open fields (26/27 mm chemistry, bamboo fixed carbon, BBQ supplier records, size tolerances, supplier documents) are stated as open. Details: `docs/page-count-review-2026-11.md`. |
 | N21 | Container-tonnage consistency pass | 2026-11-29 | `7a115a4` | 31 pages / 30 indexable | Moved the three published load bases into `src/data/container-loads.ts` (retail floor-stuffed 17–18.5 t / 25–26 t; bulk floor-stuffed 19.5–20 t / 26–28 t; denser retail pack 14.4 t / 23.4 t) and made `/export/` render from it, with an `#loading-plan` anchor for inbound links. The eight other pages that quoted 14.4 t / 23.4 t — `/manufacturing/`, `/oem/`, `/private-label/`, `/packaging/`, the private-label pillar, the coconut guide, and both coconut and hookah product pages — now state each figure with its packaging basis and status, and link the canonical table. No number deleted; no new tonnage invented. |
 | N22 | Network close-out audit | 2026-11-30 | `5810d04` | 128 pages / 123 indexable (all five sites) | Fresh builds of all five repos, then `npm run audit:network`: 123 indexable pages, 123 sitemap URLs, 5,660 internal + cross-site links, 0 failures; every page one H1, title ≤60 (max 59), description ≤160 (max 160); no `price` / `availability` / `InStock` anywhere. Main site 30 indexable, 51,947 visible words, average 1,732; 4 pillars 3,388–3,474, 5 service pages 1,939–3,111, 4 product pages 1,648–1,979, lowest commercial page 1,422. Data 7 records with 92 labelled blank fields (84 pending, 8 not applicable); manufacturer 8 supplier profiles (3 Supplier Reported / 5 Unverified / 0 Verified) with 3 document references, only 1 publicly checkable; testing methods-only with 0 reports; knowledge 24 articles in 4 clusters (7/7/5/5). `www` → apex 301 verified live including a deep path, closing the N1 deployment TODO. Details: `docs/network-closeout-2026-11.md`. |
+| N23 | Knowledge gateway rebuild | 2026-12-02 | `6f52cc6` | 31 pages / 30 indexable | `/knowledge/` 192 → 977 visible `<main>` words; 8 H2, 1 H1, title 53, description 126. Replaced the three-card stub with a routing page: the four reading clusters with the question each answers and what the reader leaves with (table), the four long-form pillars, an explicit list of what the library does not carry (no supplier ranking, no price list, no published test reports, no invented specification), the claim-reading rule (method + basis + sample), and the four sub-site records with their current status. WebPage + Organization + BreadcrumbList + FAQPage (3 questions matching visible text); no Offer, price or availability. `check:links` 1,499 links, 0 broken; `audit:network` all five sites pass. |
 ## Partial / Blocked
 
 | Night | Task | Reason | Next action |
 |---|---|---|---|
 | — | None | No night was left partial. Open evidence items — 26/27 mm chemistry, bamboo calorific unit, BBQ record, packaging board specification, supplier registry checks, testing report — are listed in `docs/network-closeout-2026-11.md` §6. | Upgrade the source record when a document arrives; never type the value into page copy first. |
+
+## N23 verification detail
+
+- `npm run build` (guotan) → 31 pages (30 indexable + 404); markdown negotiation 30 generated / 1 skipped (404). Sitemap 30 URLs.
+- `/knowledge/`: 977 visible `<main>` words (target 800–1,000), 8 H2 including the closing CTA, 1 H1. Title 53 characters, description 126.
+- `npm run check:links` → 31 pages, 1,499 internal links, 0 broken. `npm run audit:network` → all five sites pass: main 31 pages / 30 indexable / 30 sitemap / max title 57 / max desc 160; data 31 / manufacturer 15 / testing 18 / knowledge 33 unchanged.
+- Structure: two collections and why they exist; the four clusters as a decision table (cluster → question → what you leave with → hub link); the four long-form pillars as cards; what the library deliberately does not carry; how to read a claim; where the records live as a status table; three FAQs; RFQ CTA.
+- Links: 3 × `/request-quote/`; 18 sub-site links — 4 cluster hubs, the knowledge index, data/manufacturer/testing roots, `testing/tests/`, `testing/methods-vs-reports/`; 4 pillar links; `charcoal-testing-coa-guide` twice. All verified present in the sibling builds by `audit:network`.
+- JSON-LD: BreadcrumbList + Organization + WebPage (`mainEntity` = the existing Organization `@id`) + FAQPage (3 questions matching the visible Q&A). No Offer, price or availability.
+- Evidence discipline: counts are the live state read from the source trees before writing — 24 knowledge articles (7 / 7 / 5 / 5), 7 product records, 8 specification pages, 3 size classes, 8 supplier profiles (3 Supplier Reported / 5 Unverified / 0 Verified) plus 1 operator record excluded from counts, 1 publicly checkable document, 0 published test reports. No supplier name, price, MOQ, capacity, certification or client claim was added.
+- Scope: the three-card stub and its duplicated pillar callout were replaced, not supplemented; no other page in the network was modified. Inbound links to `/knowledge/` already existed from nav, footer and the knowledge-related callouts, so none were added.
 
 ## N22 verification detail
 
