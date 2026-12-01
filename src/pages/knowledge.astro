@@ -2,21 +2,138 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { site } from '../data/site-config';
 import { SITES } from '../lib/sites';
-import { breadcrumbJsonLd } from '../lib/seo';
+import {
+  breadcrumbJsonLd,
+  organizationJsonLd,
+  webPageJsonLd,
+  faqPageJsonLd,
+} from '../lib/seo';
 
 const canonical = `${SITES.main}/knowledge/`;
+
+const title = 'Charcoal Buyer Knowledge Hub: 24 Guides in Four Paths';
+const description =
+  'Twenty-four charcoal sourcing guides in four reading clusters, the four long-form pillars, and the records behind every claim.';
+
+const clusters = [
+  {
+    name: 'Choosing Charcoal',
+    slug: 'choosing-charcoal',
+    question: 'Which product form, size class and burn profile fits the intended use?',
+    outcome: 'A product definition and the list of claims to confirm in writing.',
+  },
+  {
+    name: 'Specifications & Quality',
+    slug: 'specifications-and-quality',
+    question: 'What do the numbers in a specification mean, and how were they obtained?',
+    outcome: 'A specification with a method and a reporting basis on every line.',
+  },
+  {
+    name: 'Sourcing & Suppliers',
+    slug: 'sourcing-and-suppliers',
+    question: 'How is a supplier qualified, and how is a first order structured?',
+    outcome: 'A qualification path and the questions that belong in the RFQ.',
+  },
+  {
+    name: 'Shipping & Compliance',
+    slug: 'shipping-and-compliance',
+    question: 'What decides whether the goods arrive saleable and clear customs?',
+    outcome: 'A packaging, loading and document plan with the open items named.',
+  },
+];
+
+const pillars = [
+  {
+    href: '/coconut-shell-charcoal-guide/',
+    name: 'Coconut Shell Charcoal: Specification, Grades and Buyer’s Guide',
+    what: 'Size classes, ash and fixed carbon, the published 25 / 26 / 27 mm records, sampling and contract terms.',
+  },
+  {
+    href: '/hookah-charcoal-manufacturing/',
+    name: 'Hookah Charcoal Manufacturing: Quality, Density and Consistency',
+    what: 'The line stage by stage, the parameter each stage fixes, and the QC gates that separate conformance from consistency.',
+  },
+  {
+    href: '/charcoal-testing-coa-guide/',
+    name: 'Charcoal Testing and COA: What Buyers Can Verify',
+    what: 'Document types, method families, reporting bases, sampling handovers and the checks a buyer can run without a laboratory.',
+  },
+  {
+    href: '/private-label-oem-charcoal-guide/',
+    name: 'Private Label and OEM Charcoal: From Specification to Shipment',
+    what: 'Specification, artwork approval, the three sample types, stacked minimums, labels and the PO annex.',
+  },
+];
+
+const records = [
+  {
+    site: 'Product Database',
+    href: `${SITES.data}/`,
+    holds: '7 product records, 8 specification pages, 3 size classes',
+    status: 'Every empty field carries a written reason — pending or not applicable',
+  },
+  {
+    site: 'Manufacturer Profiles',
+    href: `${SITES.manufacturer}/`,
+    holds: '8 supplier profiles + 1 operator record excluded from counts',
+    status: '3 supplier-reported, 5 unverified, 0 verified; 1 publicly checkable document',
+  },
+  {
+    site: 'Test Methodologies',
+    href: `${SITES.testing}/`,
+    holds: 'Method pages for the six core metrics',
+    status: 'Methods reference only; 0 published reports',
+  },
+  {
+    site: 'Knowledge Hub',
+    href: `${SITES.knowledge}/knowledge/`,
+    holds: '24 articles in four reading clusters',
+    status: 'Each article assigned to exactly one cluster',
+  },
+];
+
+const faqs = [
+  {
+    q: 'Should I read the long guides or the shorter articles first?',
+    a: 'If you have a live decision, read the article that matches it and keep the relevant pillar as the reference behind it. If you are new to the category, read the choosing cluster in order, then the coconut shell guide, which ties size, ash, fixed carbon and packaging into one specification.',
+  },
+  {
+    q: 'Are these articles written for a particular supplier?',
+    a: 'No. The library compares product forms, methods and commercial structures, not named factories. A supplier-declared value is labelled as such and the record is linked; no article ranks or recommends a supplier.',
+  },
+  {
+    q: 'Can I request a sample or a quote from this page?',
+    a: 'Yes, but the reading comes first. A quote is only comparable once the product form, size, specification, packaging and destination are stated. The quote page lists the eight elements a quotation should answer, and the sample page explains what a sample can and cannot prove.',
+  },
+];
+
 const jsonLd = [
   breadcrumbJsonLd([
     { name: 'Home', url: `${SITES.main}/` },
     { name: 'Knowledge', url: canonical },
   ]),
+  organizationJsonLd({
+    id: SITES.main,
+    name: 'Charcoal Hub',
+    description: site.description,
+  }),
+  webPageJsonLd({
+    id: canonical,
+    type: 'WebPage',
+    name: title,
+    description,
+    dateModified: '2026-12-02',
+    mainEntityId: SITES.main,
+    siteId: SITES.main,
+  }),
+  faqPageJsonLd({ id: `${canonical}#faq`, faqs }),
 ];
 ---
 
 <BaseLayout
   site={site}
-  title="Buyer Knowledge Hub"
-  description="Buyer education for charcoal sourcing — how to choose, compare and source coconut shell charcoal."
+  title={title}
+  description={description}
   canonical={canonical}
   jsonLd={jsonLd}
   breadcrumbs={[{ name: 'Home', url: '/' }, { name: 'Knowledge', url: '/knowledge/' }]}
@@ -24,8 +141,9 @@ const jsonLd = [
   <div class="page-title container">
     <h1>Buyer Knowledge Hub</h1>
     <p class="lede">
-      Practical guidance for charcoal buyers — how to choose, compare and source coconut shell
-      charcoal. The full knowledge hub lives on its own sub-site.
+      Charcoal Hub publishes buyer education in two places: four long-form guides on this site and a
+      24-article library on the knowledge sub-site. This page is the map: what each answers, which to
+      open first, and what neither will tell you.
     </p>
     <div class="page-title-media">
       <img src="/images/page-knowledge.webp" alt="A charcoal briquette measured with a steel caliper on a slate surface — conceptual illustration" width="1600" height="900" loading="lazy" />
@@ -34,41 +152,152 @@ const jsonLd = [
 
   <section class="section">
     <div class="container">
+      <h2>Two Collections, One Purpose</h2>
+      <div class="prose">
+        <p>
+          The guides on this site are long, single-subject references written for a decision that is
+          already on the table: a specification to write, a factory to qualify, a certificate to
+          read, a label to print. The knowledge sub-site is the library — shorter articles, each
+          answering one question, grouped into four clusters by the decision they support rather
+          than by topic label.
+        </p>
+        <p>
+          Neither collection is a supplier catalogue: no price, no stock level, no recommendation
+          of a named factory. What both carry is the reasoning behind a claim — which measurement
+          decides it, which document proves it, and which part is still open.
+        </p>
+      </div>
+
+      <h2>Start With the Decision You Are Making</h2>
+      <div class="prose">
+        <p>
+          Four questions cover most first visits: which form or size fits the use; what a
+          specification’s numbers mean; how to qualify a supplier and structure a first order; and
+          how the goods arrive saleable. Each cluster opens with three articles in reading order.
+        </p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Cluster</th>
+              <th>The question it answers</th>
+              <th>What you leave with</th>
+              <th>Open</th>
+            </tr>
+          </thead>
+          <tbody>
+            {clusters.map((c) => (
+              <tr>
+                <td>{c.name}</td>
+                <td class="spec-value">{c.question}</td>
+                <td class="spec-value">{c.outcome}</td>
+                <td>
+                  <a href={`${SITES.knowledge}/knowledge/clusters/${c.slug}/`} target="_blank" rel="noopener">
+                    Hub →
+                  </a>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <h2>The Four Long-Form Guides</h2>
+      <div class="prose">
+        <p>
+          The four pillars are the whole-subject references: several thousand words each, with their
+          own FAQ and links into the data and testing records they rely on.
+        </p>
+      </div>
       <div class="grid grid-2">
-        <div class="card"><h3>Buying</h3><p>How to choose hookah charcoal, compare coconut shell charcoal, and understand ash content and burn time.</p></div>
-        <div class="card"><h3>Sourcing</h3><p>How to source charcoal from China, MOQ, and container loading.</p></div>
-        <div class="card"><h3>Quality</h3><p>Ash, moisture, fixed carbon, burn time, size tolerance, odor and ignition.</p></div>
+        {pillars.map((p) => (
+          <div class="card">
+            <h3><a href={p.href}>{p.name}</a></h3>
+            <p>{p.what}</p>
+          </div>
+        ))}
       </div>
-      <div class="callout" style="margin-top:1.5rem;">
-        <span class="callout-title">Start with the specification</span>
+
+      <h2>What the Library Will Not Tell You</h2>
+      <div class="prose">
         <p>
-          <a href="/coconut-shell-charcoal-guide/">Coconut Shell Charcoal: Specification, Grades and Buyer’s Guide</a>
-          — how size classes, ash, fixed carbon and the published records fit together, and what to
-          put in a purchase order.
-        </p>
-        <p>
-          <a href="/hookah-charcoal-manufacturing/">Hookah Charcoal Manufacturing: Quality, Density and Consistency</a>
-          — what each production stage fixes, and the QC gates that keep one batch like the last.
-        </p>
-        <p>
-          <a href="/charcoal-testing-coa-guide/">Charcoal Testing and COA: What Buyers Can Verify</a>
-          — methods, reporting basis, sampling, accreditation and the checks you can run yourself.
-        </p>
-        <p>
-          <a href="/private-label-oem-charcoal-guide/">Private Label and OEM Charcoal: From Specification to Shipment</a>
-          — specification, artwork, sampling, stacked minimums, labels and the PO annex.
-        </p>
-        <p>
-          <a href="/charcoal-cube-sizes/">Charcoal Cube Sizes</a>,
-          <a href="/applications/">Applications</a> and the
-          <a href="/coconut-shell-vs-bamboo-charcoal/">coconut vs bamboo comparison</a> cover the
-          selection questions that come before a specification. The
-          <a href="/charcoal-glossary/">charcoal glossary</a> defines the terms those documents use.
+          Four things are deliberately absent. There is no supplier ranking: the manufacturer
+          directory lists eight supplier profiles — three supplier-reported, five unverified, none
+          verified — and states that unverified means unqualified rather than acceptable. There is
+          no price list: charcoal is quoted per specification, volume, packaging and Incoterm, and a
+          figure without those four is not comparable. There are no published test reports: the
+          testing site is a methods reference and its reports register holds zero reports rather
+          than examples that would read as real results. And there is no invented specification:
+          where a field is unknown, the record says so and names who owes the value.
         </p>
       </div>
-      <p style="margin-top:1.25rem;">
-        <a class="btn btn-secondary" href={`${SITES.knowledge}/`} target="_blank" rel="noopener">Open the Knowledge Hub →</a>
-      </p>
+
+      <h2>How to Read a Claim in Any Article</h2>
+      <div class="prose">
+        <p>
+          Every article follows the same rule: a number is only useful with the method that produced
+          it, the basis it is reported on, and the sample it describes. Ash on a dry basis is not
+          ash as received, and a burn time without its apparatus and airflow is a different
+          experiment.
+        </p>
+        <p>
+          The <a href={`${SITES.testing}/tests/`} target="_blank" rel="noopener">test method reference</a>
+          sets out the method families for the six core metrics; the
+          <a href={`${SITES.testing}/methods-vs-reports/`} target="_blank" rel="noopener">methods vs reports</a>
+          page explains what a method cannot prove about a shipment; and the
+          <a href="/charcoal-testing-coa-guide/">testing and COA guide</a> works through reporting
+          bases, sampling and the arithmetic that exposes a mixed basis.
+        </p>
+      </div>
+
+      <h2>Where the Records Live</h2>
+      <div class="prose">
+        <p>
+          Four sub-sites hold the records the articles cite, each with its own verification status
+          rather than a site-wide claim.
+        </p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Site</th>
+              <th>What it holds</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            {records.map((r) => (
+              <tr>
+                <td><a href={r.href} target="_blank" rel="noopener">{r.site}</a></td>
+                <td class="spec-value">{r.holds}</td>
+                <td class="spec-value">{r.status}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Knowledge Hub Questions</h2>
+      <div class="prose">
+        {faqs.map((f) => (
+          <div>
+            <h3>{f.q}</h3>
+            <p>{f.a}</p>
+          </div>
+        ))}
+      </div>
+
+      <div class="cta-banner">
+        <h2>Not sure which path applies?</h2>
+        <p>
+          Send the product form, the destination market and the decision you are trying to make. We
+          will point you at the relevant articles and say plainly which questions still need a
+          supplier answer.
+        </p>
+        <a class="btn btn-primary" href="/request-quote/">Request a Quote →</a>
+      </div>
     </div>
   </section>
 </BaseLayout>
