@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-02
 Current: N23
-Next: No queued content unit — every remaining open item is evidence-gated (see `docs/network-closeout-2026-11.md` §6). Next run: verify the live deployment of N23, re-run `audit:network`, and take a new unit only if one is queued.
+Next: No queued content unit — every remaining open item is evidence-gated (see `docs/network-closeout-2026-11.md` §6). Next run: re-run `audit:network` against fresh builds and take a new unit only if one is queued.
 Status: N23 complete; `/knowledge/` 192 → 977 words, 31 pages built / 30 indexable, 1,499 internal links, network audit clean
 
 ## Completed
@@ -48,6 +48,7 @@ Status: N23 complete; `/knowledge/` 192 → 977 words, 31 pages built / 30 index
 - JSON-LD: BreadcrumbList + Organization + WebPage (`mainEntity` = the existing Organization `@id`) + FAQPage (3 questions matching the visible Q&A). No Offer, price or availability.
 - Evidence discipline: counts are the live state read from the source trees before writing — 24 knowledge articles (7 / 7 / 5 / 5), 7 product records, 8 specification pages, 3 size classes, 8 supplier profiles (3 Supplier Reported / 5 Unverified / 0 Verified) plus 1 operator record excluded from counts, 1 publicly checkable document, 0 published test reports. No supplier name, price, MOQ, capacity, certification or client claim was added.
 - Scope: the three-card stub and its duplicated pillar callout were replaced, not supplemented; no other page in the network was modified. Inbound links to `/knowledge/` already existed from nav, footer and the knowledge-related callouts, so none were added.
+- Live check: `https://chinacharcoalhub.com/knowledge/` returned 200 during the run with the new title, 977 visible words, 1 H1, description 126 and 3 `/request-quote/` links — the deployment matched the build.
 
 ## N22 verification detail
 
