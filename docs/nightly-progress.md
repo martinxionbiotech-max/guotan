@@ -1,9 +1,9 @@
 # Charcoal Hub — Nightly Progress
 
-Last updated: 2026-12-03
-Current: N24
+Last updated: 2026-12-04
+Current: N25
 Next: No queued content unit — every remaining open item is evidence-gated (see `docs/network-closeout-2026-11.md` §6). Next run: re-check the live host and take a new unit only when a source document arrives or one is queued.
-Status: N24 complete (verification only); 128 pages built / 123 indexable across five sites, 5,667 internal links, audit and data gates clean, live deployment current
+Status: N25 complete; 131 pages built / 126 indexable across five sites, 5,860 internal links, audit and data gates clean
 
 ## Completed
 
@@ -33,11 +33,22 @@ Status: N24 complete (verification only); 128 pages built / 123 indexable across
 | N22 | Network close-out audit | 2026-11-30 | `5810d04` | 128 pages / 123 indexable (all five sites) | Fresh builds of all five repos, then `npm run audit:network`: 123 indexable pages, 123 sitemap URLs, 5,660 internal + cross-site links, 0 failures; every page one H1, title ≤60 (max 59), description ≤160 (max 160); no `price` / `availability` / `InStock` anywhere. Main site 30 indexable, 51,947 visible words, average 1,732; 4 pillars 3,388–3,474, 5 service pages 1,939–3,111, 4 product pages 1,648–1,979, lowest commercial page 1,422. Data 7 records with 92 labelled blank fields (84 pending, 8 not applicable); manufacturer 8 supplier profiles (3 Supplier Reported / 5 Unverified / 0 Verified) with 3 document references, only 1 publicly checkable; testing methods-only with 0 reports; knowledge 24 articles in 4 clusters (7/7/5/5). `www` → apex 301 verified live including a deep path, closing the N1 deployment TODO. Details: `docs/network-closeout-2026-11.md`. |
 | N24 | Network re-audit (verification only) | 2026-12-03 | `c92c8a7` | 128 pages / 123 indexable | No content change. Fresh builds of all five repos: main 31 (30 indexable), data 31 (30), manufacturer 15 (14), testing 18 (17), knowledge 33 (32). `audit:network` → all checks passed; 5,667 internal links, 0 broken; max title 59, max description 160. `check:data` → passes. Live host re-checked: apex 200, `http://` 301 → https, `https://www…/export/` 301 → apex; live `/`, `/knowledge/` and `/private-label/` match the fresh build (knowledge 977 words, description 126, 3 RFQ links; private-label Service schema present). Details below. |
 | N23 | Knowledge gateway rebuild | 2026-12-02 | `6f52cc6` | 31 pages / 30 indexable | `/knowledge/` 192 → 977 visible `<main>` words; 8 H2, 1 H1, title 53, description 126. Replaced the three-card stub with a routing page: the four reading clusters with the question each answers and what the reader leaves with (table), the four long-form pillars, an explicit list of what the library does not carry (no supplier ranking, no price list, no published test reports, no invented specification), the claim-reading rule (method + basis + sample), and the four sub-site records with their current status. WebPage + Organization + BreadcrumbList + FAQPage (3 questions matching visible text); no Offer, price or availability. `check:links` 1,499 links, 0 broken; `audit:network` all five sites pass. |
+| N25 | Data site — size class detail routes | 2026-12-04 | `2e98825` (data.guotan) | 34 pages / 33 indexable | Added `/sizes/25mm/`, `/sizes/26mm/` and `/sizes/27mm/` (978–1,058 visible `<main>` words, 9 H2, 1 H1, titles 42, descriptions 141/152/159). Fixed a defect the index had carried since N8: size records and product records use different product names, so matching by name left every “Products” cell as plain text. Membership is now computed from each record's declared `size` cube edge (`src/lib/size-classes.ts`); the 25 mm class therefore lists both the coconut 25 mm record and the FireMax C25 bamboo cube, while 26 mm and 27 mm list one each. Each detail page renders the class record status (nominal edge, pieces per kg, implied piece mass and pack arithmetic labelled as arithmetic, tolerance pending, source), the pending-field table with reasons, the records table and related links to size tolerance, burning time, testing density/size-tolerance methods and RFQ. WebPage + DefinedTerm + BreadcrumbList; no Offer, price or availability. `llms.txt` lists the three detail pages; product pages now link their size class. `check:links` 34 pages / 1,363 links / 0 broken; `check:data` passes; `audit:network` all five sites pass (data 34/33/33, max title 59, max desc 159). |
 ## Partial / Blocked
 
 | Night | Task | Reason | Next action |
 |---|---|---|---|
 | — | None | No night was left partial. Open evidence items — 26/27 mm chemistry, bamboo calorific unit, BBQ record, packaging board specification, supplier registry checks, testing report — are listed in `docs/network-closeout-2026-11.md` §6. | Upgrade the source record when a document arrives; never type the value into page copy first. |
+
+## N25 verification detail
+
+- `npm run build` (data.guotan) → 34 pages (33 indexable + 404); sitemap 33 URLs.
+- New routes: `/sizes/25mm/` 1,058 visible `<main>` words, `/sizes/26mm/` 1,001, `/sizes/27mm/` 978; 9 H2 and exactly one H1 each. Titles 42 characters; descriptions 141 / 152 / 159.
+- Link defect fixed: the size records' `typical_products` names ("25mm Natural Coconut Shell Hookah Charcoal Cubes") never matched the product records ("25mm Natural Coconut Hookah Charcoal Cubes"), so `/sizes/` had been rendering every product cell as plain text since N8. Membership is now computed from the declared size string — a cube record joins a class only when all three declared dimensions equal the class edge — and the index renders live links. Result: 25 mm = 2 records (coconut 25 mm, FireMax C25), 26 mm = 1, 27 mm = 1.
+- Each page states the nominal edge, the published piece count, the implied piece mass (1,000 g ÷ count, labelled arithmetic not measurement), nominal pack counts (1/5/10 kg), the pending tolerance with its reason and owner, the source URL and the date it was read. No chemistry, burn time, MOQ or origin is inferred from the size class.
+- JSON-LD: `WebPage` with `about` a `DefinedTerm` (`termCode` = the class slug, `inDefinedTermSet` = `/sizes/`) plus `BreadcrumbList`. No Offer, price or availability.
+- `npm run check:links` → 34 pages, 1,363 internal links, 0 broken. `npm run check:data` → passes (the two `piece_mass` entries were removed from `pending_fields` because the size schema has no such field; the arithmetic basis is stated in page copy instead). `npm run audit:network` → all five sites pass: main 31/30/30, data 34/33/33, manufacturer 15/14/14, testing 18/17/17, knowledge 33/32/32; max title 59, max description 159; 5,860 links, 0 broken.
+- `llms.txt` now lists the three detail pages under Size classes. Product pages add a `Size class:` link in the record footer when a class matches, giving the routes inbound links from 25 mm, 26 mm, 27 mm and C25 records.
 
 ## N24 verification detail
 

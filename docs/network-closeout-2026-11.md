@@ -144,10 +144,10 @@ network audit gate.
 | 7 | `manufacturer_id` on data records | 7/7 null — `data.guotan` has no manufacturer collection | A stable cross-site supplier id or a verified entity mapping |
 | 8 | Supplier verification | 8 supplier profiles: 3 Supplier Reported, 5 Unverified, 0 Verified, 0 Third-Party Verified. Hongqiang is a dormant UK company (SIC 99999); PT Coco and Yaparacoal NIB numbers are supplier-stated and unqueried | Registry checks (AHU/OSS) or a document review for a named supplier |
 | 9 | Testing reports register | 0 published; the site states the methods-only scope | One real report, sanitised of buyer/order/price but not of lab, number, date, standard, result, unit, basis or document reference |
-| 10 | Size detail routes | `/sizes/<slug>/` does not exist; tolerance reasons live only in the record files | Optional route work, no new evidence needed |
+| 10 | Size detail routes | Closed in N25 (2026-12-04): `/sizes/25mm/`, `/sizes/26mm/` and `/sizes/27mm/` render the class record, the pending tolerance reason and the product records computed from declared dimensions | Done — keep the routes in sync with the size records |
 | 11 | Sample terms | Courier cost and sample charge are confirmed per request; deliberately unpublished | A commercial decision, not a content task |
 | 12 | Plant capacity | Not published anywhere, by design; a capacity figure without an allocation describes someone else's equipment | A verified plant document plus an allocation |
-| 13 | `/knowledge/` gateway | 192 words — the only thin non-legal indexable page on the main site | Editorial rebuild; no new evidence needed |
+| 13 | `/knowledge/` gateway | Closed in N23 (2026-12-02): rebuilt at 977 visible words with the four clusters, the pillars and the evidence rules | Done |
 
 ## 7. Recommendations for the next unit
 
