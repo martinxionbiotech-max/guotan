@@ -102,14 +102,15 @@ const jsonLd = [
             <tr><th>Class</th><th>Nominal dimension</th><th>Pieces per kg</th><th>Volume per piece</th><th>Record status</th></tr>
           </thead>
           <tbody>
-            <tr><td>25 mm</td><td class="spec-value">25 × 25 × 25 mm</td><td class="spec-value">~72</td><td class="spec-value">15,625 mm³</td><td>Supplier-declared; tolerance pending</td></tr>
-            <tr><td>26 mm</td><td class="spec-value">26 × 26 × 26 mm</td><td class="spec-value">~64</td><td class="spec-value">17,576 mm³</td><td>Supplier-declared; chemistry pending</td></tr>
-            <tr><td>27 mm</td><td class="spec-value">27 × 27 × 27 mm</td><td class="spec-value">~56</td><td class="spec-value">19,683 mm³</td><td>Supplier-declared; chemistry pending</td></tr>
+            <tr><td><a href={`${SITES.data}/sizes/25mm/`} target="_blank" rel="noopener">25 mm</a></td><td class="spec-value">25 × 25 × 25 mm</td><td class="spec-value">~72</td><td class="spec-value">15,625 mm³</td><td>Supplier-declared; tolerance pending</td></tr>
+            <tr><td><a href={`${SITES.data}/sizes/26mm/`} target="_blank" rel="noopener">26 mm</a></td><td class="spec-value">26 × 26 × 26 mm</td><td class="spec-value">~64</td><td class="spec-value">17,576 mm³</td><td>Supplier-declared; chemistry pending</td></tr>
+            <tr><td><a href={`${SITES.data}/sizes/27mm/`} target="_blank" rel="noopener">27 mm</a></td><td class="spec-value">27 × 27 × 27 mm</td><td class="spec-value">~56</td><td class="spec-value">19,683 mm³</td><td>Supplier-declared; chemistry pending</td></tr>
           </tbody>
         </table>
       </div>
       <p class="updated">
-        Source: public size-class table recorded in the
+        Each class name links to its record page, which lists the fields still pending and the
+        product records that declare that size. Source: public size-class table recorded in the
         <a href={`${SITES.data}/sizes/`} target="_blank" rel="noopener">size records</a>, fetched
         2026-10-07. Nominal dimensions and piece counts are supplier-declared, not independently
         measured. A 22 mm class appears in the same public table at about 96 pieces per kilogram, but
