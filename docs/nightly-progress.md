@@ -1,9 +1,9 @@
 # Charcoal Hub — Nightly Progress
 
-Last updated: 2026-12-04
-Current: N25
+Last updated: 2026-12-05
+Current: N26
 Next: No queued content unit — every remaining open item is evidence-gated (see `docs/network-closeout-2026-11.md` §6). Next run: re-check the live host and take a new unit only when a source document arrives or one is queued.
-Status: N25 complete; 131 pages built / 126 indexable across five sites, 5,860 internal links, audit and data gates clean
+Status: N26 complete; 131 pages built / 126 indexable across five sites, 5,867 internal links, audit and data gates clean
 
 ## Completed
 
@@ -34,11 +34,21 @@ Status: N25 complete; 131 pages built / 126 indexable across five sites, 5,860 i
 | N24 | Network re-audit (verification only) | 2026-12-03 | `c92c8a7` | 128 pages / 123 indexable | No content change. Fresh builds of all five repos: main 31 (30 indexable), data 31 (30), manufacturer 15 (14), testing 18 (17), knowledge 33 (32). `audit:network` → all checks passed; 5,667 internal links, 0 broken; max title 59, max description 160. `check:data` → passes. Live host re-checked: apex 200, `http://` 301 → https, `https://www…/export/` 301 → apex; live `/`, `/knowledge/` and `/private-label/` match the fresh build (knowledge 977 words, description 126, 3 RFQ links; private-label Service schema present). Details below. |
 | N23 | Knowledge gateway rebuild | 2026-12-02 | `6f52cc6` | 31 pages / 30 indexable | `/knowledge/` 192 → 977 visible `<main>` words; 8 H2, 1 H1, title 53, description 126. Replaced the three-card stub with a routing page: the four reading clusters with the question each answers and what the reader leaves with (table), the four long-form pillars, an explicit list of what the library does not carry (no supplier ranking, no price list, no published test reports, no invented specification), the claim-reading rule (method + basis + sample), and the four sub-site records with their current status. WebPage + Organization + BreadcrumbList + FAQPage (3 questions matching visible text); no Offer, price or availability. `check:links` 1,499 links, 0 broken; `audit:network` all five sites pass. |
 | N25 | Data site — size class detail routes | 2026-12-04 | `2e98825` (data.guotan) | 34 pages / 33 indexable | Added `/sizes/25mm/`, `/sizes/26mm/` and `/sizes/27mm/` (978–1,058 visible `<main>` words, 9 H2, 1 H1, titles 42, descriptions 141/152/159). Fixed a defect the index had carried since N8: size records and product records use different product names, so matching by name left every “Products” cell as plain text. Membership is now computed from each record's declared `size` cube edge (`src/lib/size-classes.ts`); the 25 mm class therefore lists both the coconut 25 mm record and the FireMax C25 bamboo cube, while 26 mm and 27 mm list one each. Each detail page renders the class record status (nominal edge, pieces per kg, implied piece mass and pack arithmetic labelled as arithmetic, tolerance pending, source), the pending-field table with reasons, the records table and related links to size tolerance, burning time, testing density/size-tolerance methods and RFQ. WebPage + DefinedTerm + BreadcrumbList; no Offer, price or availability. `llms.txt` lists the three detail pages; product pages now link their size class. `check:links` 34 pages / 1,363 links / 0 broken; `check:data` passes; `audit:network` all five sites pass (data 34/33/33, max title 59, max desc 159). |
+| N26 | Size-class link closure | 2026-12-05 | `e9cd3bd` | 31 pages | No copy or claim changed. Linked the three class rows in `/charcoal-cube-sizes/` and in the coconut-shell pillar's size table to the N25 record pages `/sizes/25mm/`, `/sizes/26mm/`, `/sizes/27mm/`; the pillar's source note now states that the three recorded classes lead to the per-class pending-field tables. This gives the new routes their first main-site inbound links (the only prior inbound links were the data site's own product pages and indexes). Five-site rebuild + `audit:network` pass: main 31/30/30/1894, data 34/33/33/1867, manufacturer 15/14/14/346, testing 18/17/17/520, knowledge 33/32/32/1240; 5,867 links, 0 broken; max title 59, max desc 160. Live: apex 200, `www` deep path 301 → apex, all three new data routes 200. |
 ## Partial / Blocked
 
 | Night | Task | Reason | Next action |
 |---|---|---|---|
 | — | None | No night was left partial. Open evidence items — 26/27 mm chemistry, bamboo calorific unit, BBQ record, packaging board specification, supplier registry checks, testing report — are listed in `docs/network-closeout-2026-11.md` §6. | Upgrade the source record when a document arrives; never type the value into page copy first. |
+
+## N26 verification detail
+
+- Change scope: two main-site pages, links only. `/charcoal-cube-sizes/` class cells and the coconut-shell pillar's size-table cells now point at the three data size-class records; the pillar's source note explains what each record page carries. No sentence of product, chemistry, price or supplier claim was added.
+- Builds: all five repos rebuilt clean — main 31 pages (30 indexable + 404), data 34 (33), manufacturer 15 (14), testing 18 (17), knowledge 33 (32).
+- `npm run check:links` (main) → 31 pages, 1,499 internal links, 0 broken. `npm run audit:network` → 5,867 internal links, 0 broken; max title 59, max description 160; all five sites pass.
+- `npm run check:data` (data.guotan) → passes.
+- Live check: `https://chinacharcoalhub.com/` 200; `https://www.chinacharcoalhub.com/export/` 301 → `https://chinacharcoalhub.com/export/`; `/sizes/25mm/`, `/sizes/26mm/` and `/sizes/27mm/` all 200 on `data.chinacharcoalhub.com`, so the N25 deployment is live.
+- Internal-link result: the three new routes now have inbound links from the main site's size guide and pillar; before this pass every inbound link came from the data site itself.
 
 ## N25 verification detail
 
