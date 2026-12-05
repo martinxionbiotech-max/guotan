@@ -11,7 +11,7 @@ Scope: `guotan` main site only. No sub-site edits in this unit.
 | RFQ internal links | `/request-quote/` is now a real page (quote form + what to include + next steps) instead of a meta-refresh to `/contact/`. Nav, footer, homepage, products hub, 4 product pages and 5 service pages link to it. `/contact/` links to it as well. | Done |
 | Service schema | `Service` + `Organization` JSON-LD added to `private-label`, `oem`, `manufacturing`, `export`, `packaging`. Provider `@id` resolves to the homepage Organization node. | Done |
 | Product schema | `productJsonLd()` no longer emits `AggregateOffer`, `lowPrice`, `highPrice` or `InStock`. It emits an `Offer` whose `url` points at `/request-quote/`; price and availability are omitted until a real sellable offer exists. The visible "Indicative price US$80–200" line was removed from all 4 product pages and replaced with an RFQ pricing note. | Done |
-| www 301 | `functions/_middleware.js` now 301-redirects `www.<apex>` to the apex host, preserving path and query. Default apex is `chinacharcoalhub.com`; `APEX_HOST` env overrides. Unit-tested with a mocked request. | Code done — deployment pending |
+| www 301 | `functions/_middleware.js` now 301-redirects `www.<apex>` to the apex host, preserving path and query. Default apex is `chinacharcoalhub.com`; `APEX_HOST` env overrides. Unit-tested with a mocked request. | Done — verified live 2026-12-05 |
 
 ## Deployment requirement for www 301
 
@@ -20,15 +20,16 @@ Functions middleware. It only runs when the `www.chinacharcoalhub.com` hostname 
 Pages project as a custom domain. If www is currently served by a separate origin or a DNS record
 outside Pages, the middleware never sees the request and the 301 will not happen.
 
-TODO (operator): confirm in Cloudflare that `www.chinacharcoalhub.com` is attached to the same
-Pages project, then verify:
+Verification (2026-12-05, no code change): the `www` hostname is attached to the Pages project and
+the middleware runs. Observed on the live host:
 
 ```
-curl -I https://www.chinacharcoalhub.com/
-# expect: HTTP/2 301, location: https://chinacharcoalhub.com/
+https://www.chinacharcoalhub.com/        -> 301  https://chinacharcoalhub.com/
+https://www.chinacharcoalhub.com/export/ -> 301  https://chinacharcoalhub.com/export/
 ```
 
-No DNS or Cloudflare configuration was changed from this repository.
+The deep-path check confirms the path is preserved, not just the root. No DNS or Cloudflare
+configuration was changed from this repository.
 
 ## Evidence rules honoured
 
