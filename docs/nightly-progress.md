@@ -1,9 +1,9 @@
 # Charcoal Hub — Nightly Progress
 
-Last updated: 2026-12-05
-Current: N27
-Next: No queued content unit — every remaining open item is evidence-gated (see `docs/network-closeout-2026-11.md` §6). The nightly job has now run out of queued work: it can be retired or reduced to a monthly host check, otherwise every run will no-op.
-Status: N27 complete (verification only, no content change); 131 pages built / 126 indexable across five sites, 5,867 internal links, audit and data gates clean
+Last updated: 2026-12-06
+Current: N28
+Next: No queued content unit — do not reopen a finished unit; every open item is evidence-gated (`docs/network-closeout-2026-11.md` §6). This job now runs a monthly host/link check only (1st of month, 04:00 Asia/Shanghai).
+Status: N28 complete (verification only, no content change); 131 built / 126 indexable, 5,867 links 0 broken, audit + data gates clean, live hosts healthy; nightly cadence retired
 
 ## Completed
 
@@ -36,11 +36,22 @@ Status: N27 complete (verification only, no content change); 131 pages built / 1
 | N25 | Data site — size class detail routes | 2026-12-04 | `2e98825` (data.guotan) | 34 pages / 33 indexable | Added `/sizes/25mm/`, `/sizes/26mm/` and `/sizes/27mm/` (978–1,058 visible `<main>` words, 9 H2, 1 H1, titles 42, descriptions 141/152/159). Fixed a defect the index had carried since N8: size records and product records use different product names, so matching by name left every “Products” cell as plain text. Membership is now computed from each record's declared `size` cube edge (`src/lib/size-classes.ts`); the 25 mm class therefore lists both the coconut 25 mm record and the FireMax C25 bamboo cube, while 26 mm and 27 mm list one each. Each detail page renders the class record status (nominal edge, pieces per kg, implied piece mass and pack arithmetic labelled as arithmetic, tolerance pending, source), the pending-field table with reasons, the records table and related links to size tolerance, burning time, testing density/size-tolerance methods and RFQ. WebPage + DefinedTerm + BreadcrumbList; no Offer, price or availability. `llms.txt` lists the three detail pages; product pages now link their size class. `check:links` 34 pages / 1,363 links / 0 broken; `check:data` passes; `audit:network` all five sites pass (data 34/33/33, max title 59, max desc 159). |
 | N26 | Size-class link closure | 2026-12-05 | `e9cd3bd` | 31 pages | No copy or claim changed. Linked the three class rows in `/charcoal-cube-sizes/` and in the coconut-shell pillar's size table to the N25 record pages `/sizes/25mm/`, `/sizes/26mm/`, `/sizes/27mm/`; the pillar's source note now states that the three recorded classes lead to the per-class pending-field tables. This gives the new routes their first main-site inbound links (the only prior inbound links were the data site's own product pages and indexes). Five-site rebuild + `audit:network` pass: main 31/30/30/1894, data 34/33/33/1867, manufacturer 15/14/14/346, testing 18/17/17/520, knowledge 33/32/32/1240; 5,867 links, 0 broken; max title 59, max desc 160. Live: apex 200, `www` deep path 301 → apex, all three new data routes 200. |
 | N27 | N1 close-out verification (no content change) | 2026-12-05 | `89cb325` | 131 pages / 126 indexable | The job's embedded brief still said "start at N1", but N1 shipped on 2026-11-10 and the queue closed at N26. Instead of reopening finished work, re-verified the six N1 acceptance items against a fresh five-site build and the live host, then removed the one stale artefact: the "deployment pending" TODO in `docs/phase0-repairs-2026-11.md`. Results: Contact still carries the operating entity and the shared `dinweys.com` desk explanation; homepage description 158 chars; `/request-quote/` linked 4× per product page, 5× on the products hub, 4× on the homepage and 3–5× on each of the five service pages; `Service` emitted exactly once on all five service pages; no `AggregateOffer` / `lowPrice` / `highPrice` / `InStock` in any build output; `www` → apex 301 confirmed live at the root and on a deep path. `audit:network` all five sites pass, 5,867 links, 0 broken. |
+| N28 | Monthly-cadence switch + host/link verification (no content change) | 2026-12-06 | `TBD` | 131 pages / 126 indexable | Fresh five-site build + `audit:network` + `check:data` all pass; live apex 200 (title 53, description 158, 1 H1), `www` deep path 301 → apex, four subdomains 200, `/request-quote/` and data `/sizes/25mm/` 200. All five repos clean and level with `origin/main`. Job schedule reduced from `0 4 * * *` to `0 4 1 * *` (Asia/Shanghai) — the nightly content queue has no fillable unit. |
+
 ## Partial / Blocked
 
 | Night | Task | Reason | Next action |
 |---|---|---|---|
 | — | None | No night was left partial. Open evidence items — 26/27 mm chemistry, bamboo calorific unit, BBQ record, packaging board specification, supplier registry checks, testing report — are listed in `docs/network-closeout-2026-11.md` §6. | Upgrade the source record when a document arrives; never type the value into page copy first. |
+
+## N28 verification detail
+
+- Why this unit: the queue closed at N26 and N27 proved the N1 acceptance criteria still hold; every remaining item in `docs/network-closeout-2026-11.md` §6 needs a supplier datasheet, a registry check, a real test report or a commercial decision. No content unit existed, so the night ran the documented fallback (host/link check) and acted on the N27 recommendation to stop running the job nightly.
+- Builds (fresh, all five repos): data 34 (33 indexable), manufacturer 15 (14), testing 18 (17), knowledge 33 (32), main 31 (30) — 131 built, 126 indexable.
+- `npm run audit:network` → `main 31/30/30/1894`, `data 34/33/33/1867`, `manufacturer 15/14/14/346`, `testing 18/17/17/520`, `knowledge 33/32/32/1240`; `All checks passed. ✔`; 5,867 links, 0 broken; max title 59, max description 160. `npm run check:data` → passes.
+- Live host: apex 200 (title 53, description 158, one H1), `https://www.chinacharcoalhub.com/export/` 301 → `https://chinacharcoalhub.com/export/`, data/manufacturer/testing/knowledge subdomains 200, `/request-quote/` 200, data `/sizes/25mm/` 200. No deployment drift.
+- Repos: all five clean, and 0 ahead / 0 behind `origin/main` after `git fetch`; no upstream activity since N27.
+- Schedule: reduced from nightly (`0 4 * * *`) to a monthly host/link check (`0 4 1 * *`, Asia/Shanghai). Rationale: content queue closed, no night can be filled without new evidence, and N27 recorded the same recommendation. The job and its delivery remain intact; restore the nightly cron if a new evidence batch is queued.
 
 ## N27 verification detail
 
