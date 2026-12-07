@@ -7,6 +7,8 @@
 /*   - sitemap matches the indexable page set exactly                 */
 /*   - duplicate titles / descriptions inside a site                  */
 /*   - Offer/AggregateOffer price or availability in JSON-LD          */
+/*   - Phase 0 invariants (main): Service schema on 5 service pages,
+       RFQ inbound links, Offer.url at the RFQ route                 */
 /*   - every internal and cross-site link resolves in the target dist */
 /*                                                                    */
 /* Usage: node scripts/audit-network.mjs [--verbose]                   */
@@ -25,6 +27,32 @@ const SITES = [
 ];
 
 const VERBOSE = process.argv.includes('--verbose');
+
+/* Phase 0 repairs (N1) that must not silently regress: the five service
+   pages carry Service JSON-LD, the commercial pages link the RFQ route,
+   and every Product Offer points at it instead of a price. */
+const SERVICE_ROUTES = ['/private-label/', '/oem/', '/manufacturing/', '/export/', '/packaging/'];
+const RFQ_MIN = new Map([
+  ['/', 3],
+  ['/products/', 4],
+  ['/products/coconut-shell-charcoal/', 3],
+  ['/products/hookah-charcoal/', 3],
+  ['/products/bbq-charcoal/', 3],
+  ['/products/bamboo-charcoal/', 3],
+  ['/private-label/', 2],
+  ['/oem/', 2],
+  ['/manufacturing/', 2],
+  ['/export/', 2],
+  ['/packaging/', 2],
+]);
+
+function countServiceNodes(node) {
+  if (Array.isArray(node)) return node.reduce((n, child) => n + countServiceNodes(child), 0);
+  if (!node || typeof node !== 'object') return 0;
+  let n = node['@type'] === 'Service' ? 1 : 0;
+  for (const v of Object.values(node)) if (v && typeof v === 'object') n += countServiceNodes(v);
+  return n;
+}
 
 function walkHtml(dir, out = []) {
   if (!existsSync(dir)) return out;
@@ -195,10 +223,34 @@ for (const site of SITES) {
         failures.push(`${site.key}${pathname}: broken ${label} link ${abs.href}`);
       }
     }
+
+    if (site.key === 'main') {
+      const rfqLinks = (body.match(/href=["']\/request-quote\/["']/g) || []).length;
+      const rfqMin = RFQ_MIN.get(pathname);
+      if (rfqMin !== undefined && rfqLinks < rfqMin) {
+        failures.push(`main${pathname}: ${rfqLinks} link(s) to /request-quote/, expected at least ${rfqMin}`);
+      }
+      if (SERVICE_ROUTES.includes(pathname)) {
+        const services = ld.reduce((n, json) => n + countServiceNodes(json), 0);
+        if (services !== 1) failures.push(`main${pathname}: ${services} Service node(s) in JSON-LD, expected exactly 1`);
+      }
+      for (const o of offerNodes) {
+        const expectedOfferUrl = site.origin + '/request-quote/';
+        if (o.url !== expectedOfferUrl) {
+          failures.push(`main${pathname}: Offer.url ${o.url ?? '(missing)'} != ${expectedOfferUrl}`);
+        }
+      }
+    }
   }
 
   /* Sitemap == indexable pages exactly. */
   const indexable = pages.filter((p) => !p.noindex && p.rel !== '404.html').map((p) => site.origin + p.pathname);
+  if (site.key === 'main') {
+    const seen = new Set(pages.map((p) => p.pathname));
+    for (const path of new Set([...SERVICE_ROUTES, ...RFQ_MIN.keys()])) {
+      if (!seen.has(path)) failures.push(`main: required route ${path} is missing from the build`);
+    }
+  }
   const sitemapSet = new Set(sitemapUrls);
   for (const u of indexable) if (!sitemapSet.has(u)) failures.push(`${site.key}: ${u} missing from sitemap`);
   for (const u of sitemapUrls) if (!indexable.includes(u)) failures.push(`${site.key}: sitemap lists non-indexable ${u}`);
