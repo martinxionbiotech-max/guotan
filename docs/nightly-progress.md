@@ -1,9 +1,9 @@
 # Charcoal Hub — Nightly Progress
 
-Last updated: 2026-12-06
-Current: N28
-Next: No queued content unit — do not reopen a finished unit; every open item is evidence-gated (`docs/network-closeout-2026-11.md` §6). Recommended cadence is a monthly host/link check (1st of month, 04:00 Asia/Shanghai); the cron still fires nightly because the schedule edit was blocked in the restricted automation run — change it from Control UI.
-Status: N28 complete (verification only, no content change); 131 built / 126 indexable, 5,867 links 0 broken, audit + data gates clean, live hosts healthy; nightly cadence should be retired
+Last updated: 2026-12-07
+Current: N29
+Next: No queued content unit — every open item is evidence-gated (`docs/network-closeout-2026-11.md` §6). Recommended cadence is a monthly host/link check (1st of month, 04:00 Asia/Shanghai); the cron still fires nightly because the schedule edit is blocked in the restricted automation run — change it from Control UI.
+Status: N29 complete (QA gate hardening, no content change); N1 Phase 0 repairs are now enforced by `audit:network`; 131 built / 126 indexable, 5,867 links 0 broken, all five sites pass
 
 ## Completed
 
@@ -37,12 +37,22 @@ Status: N28 complete (verification only, no content change); 131 built / 126 ind
 | N26 | Size-class link closure | 2026-12-05 | `e9cd3bd` | 31 pages | No copy or claim changed. Linked the three class rows in `/charcoal-cube-sizes/` and in the coconut-shell pillar's size table to the N25 record pages `/sizes/25mm/`, `/sizes/26mm/`, `/sizes/27mm/`; the pillar's source note now states that the three recorded classes lead to the per-class pending-field tables. This gives the new routes their first main-site inbound links (the only prior inbound links were the data site's own product pages and indexes). Five-site rebuild + `audit:network` pass: main 31/30/30/1894, data 34/33/33/1867, manufacturer 15/14/14/346, testing 18/17/17/520, knowledge 33/32/32/1240; 5,867 links, 0 broken; max title 59, max desc 160. Live: apex 200, `www` deep path 301 → apex, all three new data routes 200. |
 | N27 | N1 close-out verification (no content change) | 2026-12-05 | `89cb325` | 131 pages / 126 indexable | The job's embedded brief still said "start at N1", but N1 shipped on 2026-11-10 and the queue closed at N26. Instead of reopening finished work, re-verified the six N1 acceptance items against a fresh five-site build and the live host, then removed the one stale artefact: the "deployment pending" TODO in `docs/phase0-repairs-2026-11.md`. Results: Contact still carries the operating entity and the shared `dinweys.com` desk explanation; homepage description 158 chars; `/request-quote/` linked 4× per product page, 5× on the products hub, 4× on the homepage and 3–5× on each of the five service pages; `Service` emitted exactly once on all five service pages; no `AggregateOffer` / `lowPrice` / `highPrice` / `InStock` in any build output; `www` → apex 301 confirmed live at the root and on a deep path. `audit:network` all five sites pass, 5,867 links, 0 broken. |
 | N28 | Host/link verification + cadence recommendation (no content change) | 2026-12-06 | `8cffcdf` | 131 pages / 126 indexable | Fresh five-site build + `audit:network` + `check:data` all pass; live apex 200 (title 53, description 158, 1 H1), `www` deep path 301 → apex, four subdomains 200, `/request-quote/` and data `/sizes/25mm/` 200. All five repos clean and level with `origin/main`. Recommended reducing the job to `0 4 1 * *`; the edit was rejected in the restricted automation run, so the nightly cron is unchanged. |
+| N29 | N1 invariant gate — encode Phase 0 repairs in `audit:network` | 2026-12-07 | `14bff5c` | 31 pages / 30 indexable | No content change. The six N1 repairs existed only as prose; the gate now fails if they regress: `/request-quote/` inbound minima (3 on `/`, 4 on `/products/`, 3 per product page, 2 per service page), exactly one `Service` JSON-LD node on the five service pages, every main-site `Offer.url` equal to `https://chinacharcoalhub.com/request-quote/`, and the eleven required routes present in the build. Negative-tested by stripping RFQ links, removing the private-label Service script and repointing the coconut Offer at `/contact/`; each fired, then a clean rebuild passed. `audit:network` → 5,867 links, 0 broken, max title 59, max desc 160. Details below. |
 
 ## Partial / Blocked
 
 | Night | Task | Reason | Next action |
 |---|---|---|---|
 | — | None | No night was left partial. Open evidence items — 26/27 mm chemistry, bamboo calorific unit, BBQ record, packaging board specification, supplier registry checks, testing report — are listed in `docs/network-closeout-2026-11.md` §6. | Upgrade the source record when a document arrives; never type the value into page copy first. |
+
+## N29 verification detail
+
+- Why this unit: the content queue closed at N26 and N27/N28 re-verified the N1 acceptance items by hand. Those six repairs existed only as prose — a later edit could drop a `Service` block, an RFQ link or the `Offer.url` target and every existing check would still pass, because title/description/H1 and link resolution do not cover them. The night turned the N1 acceptance list into executable checks, which is the "keep the gate" recommendation in `docs/network-closeout-2026-11.md` §7.3.
+- New checks (main site only, `scripts/audit-network.mjs`): `/request-quote/` inbound minima — 3 on `/`, 4 on `/products/`, 3 on each of the four product pages, 2 on each of the five service pages; exactly one `Service` JSON-LD node on `/private-label/`, `/oem/`, `/manufacturing/`, `/export/`, `/packaging/`; every `Offer.url` equal to `https://chinacharcoalhub.com/request-quote/` (price/availability were already barred); and the eleven required routes must exist in the build.
+- Negative tests, each on a deliberately broken `dist` and followed by a rebuild: stripped the RFQ links from `dist/index.html` → `main/: 0 link(s) to /request-quote/, expected at least 3`; removed the Service script from `dist/private-label/index.html` → `main/private-label/: 0 Service node(s) in JSON-LD, expected exactly 1`; repointed the coconut Product Offer at `/contact/` → `Offer.url https://chinacharcoalhub.com/contact/ != https://chinacharcoalhub.com/request-quote/`. All three fired; the rebuilt tree passes.
+- Build: `npm run build` (guotan) → 31 pages (30 indexable + 404), markdown negotiation 30 generated / 1 skipped. `npm run audit:network` → `main 31/30/30/1894`, `data 34/33/33/1867`, `manufacturer 15/14/14/346`, `testing 18/17/17/520`, `knowledge 33/32/32/1240`; 5,867 links, 0 broken; max title 59, max description 160; all five sites pass with the invariants active.
+- No page copy, price, MOQ, supplier, certification or statistic was changed. The four sub-site repos were not touched and are clean and level with `origin/main`.
+- Schedule: still nightly. `automations update` was retried and rejected again with "Automations tool is restricted to the current automation", so the monthly change recommended in N28 still needs the operator in Control UI.
 
 ## N28 verification detail
 
