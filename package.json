@@ -10,6 +10,7 @@
     "preview": "astro preview",
     "check:links": "node scripts/check-links.mjs",
     "check:data": "node scripts/check-data.mjs",
+    "check:live": "node scripts/check-live.mjs",
     "audit:network": "node scripts/audit-network.mjs"
   },
   "dependencies": {
