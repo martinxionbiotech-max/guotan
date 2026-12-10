@@ -60,15 +60,37 @@ Upgrade the network from a thin 107-page hub into a credible B2B sourcing system
 
 ## 5. Current priority
 
-**N1 — Phase 0 repairs** is next.
+**Queue closed.** N1–N30 are complete. The last content unit shipped in N26; N27–N30 were
+verification nights. There is no `Next` content task, because every item left in
+`docs/network-closeout-2026-11.md` §6 needs evidence or a commercial decision — a supplier
+datasheet, a registry check, a real test report, a packaging dieline, a sample-terms call —
+before any page can change.
 
-Key N1 checks:
-- Contact email/company identity: `joanna@dinweys.com` vs `chinacharcoalhub.com`; display legal entity relationship.
-- Product schema: remove fixed `AggregateOffer` defaults; link to RFQ.
-- Add `Service` schema to private-label, OEM, manufacturing, export, packaging.
-- Link `/request-quote/` from product pages, homepage, service pages.
-- Homepage description from 201 to 150–160 chars.
-- www host: document 301 requirement; change only if config is available.
+Standing rule for any future firing of the nightly job: **do not restart at N1 and do not add
+pages to move a count.** Run the verification path only:
+
+1. `npm run build` in all five repos (expect 131 built / 126 indexable).
+2. `npm run audit:network` in `guotan` — N1 invariants, metadata, links, sitemap.
+3. `npm run check:data` in `data.guotan`.
+4. `npm run check:live` in `guotan` — host redirects and live/build parity.
+
+A green run is a no-change night: record the result and stop. If a check fails, fix the
+regression, not the gate.
+
+N1 acceptance — shipped 2026-11-10 (`346092e`), re-verified 2026-12-05 (`89cb325`) and
+2026-12-10:
+
+- Contact names `Yancheng Xuanbao Environmental Technology Co., Ltd.` as the operating entity
+  and explains `joanna@dinweys.com` as the sales desk on the shared `dinweys.com` domain. No
+  mailbox or legal entity was invented.
+- Homepage description 158 characters, one H1, title 53.
+- `/request-quote/` inbound links: 4× per product page, 5× products hub, 4× homepage, 3–5× per
+  service page.
+- Exactly one `Service` node on `/private-label/`, `/oem/`, `/manufacturing/`, `/export/`,
+  `/packaging/`.
+- No `AggregateOffer`, `lowPrice`, `highPrice` or `InStock` in any build output; every product
+  `Offer.url` is `/request-quote/`.
+- `www` → apex 301 with the path preserved, verified live at the root and on `/export/`.
 
 ## 6. Reporting
 

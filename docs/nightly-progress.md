@@ -1,9 +1,9 @@
 # Charcoal Hub — Nightly Progress
 
-Last updated: 2026-12-08
-Current: N30
-Next: No queued content unit — every open item is evidence-gated (`docs/network-closeout-2026-11.md` §6). The host/link check is now `npm run check:live`, so a monthly run is enough; the cron still fires nightly because `automations update` is rejected in the restricted automation run (retried tonight) — change it from Control UI, or retire the job.
-Status: N30 complete (live-host gate added, no content change); 131 built / 126 indexable, 5,867 links 0 broken, `check:live` 126/126 pages 200 and copy-identical, all five sites pass
+Last updated: 2026-12-10
+Current: N31
+Next: No queued content unit — every open item is evidence-gated (`docs/network-closeout-2026-11.md` §6). The verification path is now fully executable (`audit:network`, `check:data`, `check:live`), so a monthly run is enough; the cron still fires nightly because `automations update` is rejected in the restricted automation run (retried tonight) — change it from Control UI, or retire the job.
+Status: N31 complete (verification only + stale brief closed in the plan); 131 built / 126 indexable, 5,867 links 0 broken, `check:live` 126/126 pages 200 and copy-identical, all five sites pass
 
 ## Completed
 
@@ -39,12 +39,24 @@ Status: N30 complete (live-host gate added, no content change); 131 built / 126 
 | N28 | Host/link verification + cadence recommendation (no content change) | 2026-12-06 | `8cffcdf` | 131 pages / 126 indexable | Fresh five-site build + `audit:network` + `check:data` all pass; live apex 200 (title 53, description 158, 1 H1), `www` deep path 301 → apex, four subdomains 200, `/request-quote/` and data `/sizes/25mm/` 200. All five repos clean and level with `origin/main`. Recommended reducing the job to `0 4 1 * *`; the edit was rejected in the restricted automation run, so the nightly cron is unchanged. |
 | N29 | N1 invariant gate — encode Phase 0 repairs in `audit:network` | 2026-12-07 | `14bff5c` | 31 pages / 30 indexable | No content change. The six N1 repairs existed only as prose; the gate now fails if they regress: `/request-quote/` inbound minima (3 on `/`, 4 on `/products/`, 3 per product page, 2 per service page), exactly one `Service` JSON-LD node on the five service pages, every main-site `Offer.url` equal to `https://chinacharcoalhub.com/request-quote/`, and the eleven required routes present in the build. Negative-tested by stripping RFQ links, removing the private-label Service script and repointing the coconut Offer at `/contact/`; each fired, then a clean rebuild passed. `audit:network` → 5,867 links, 0 broken, max title 59, max desc 160. Details below. |
 | N30 | Live-host gate — encode the manual host check as `npm run check:live` | 2026-12-08 | `1f8f212` | 31 pages / 30 indexable | No content change. The nightly fallback (apex, http/www redirects, sub-site roots, key routes) was manual, and a stale deployment whose pages still returned 200 would have passed every build gate. New `scripts/check-live.mjs` asserts apex metadata (title ≤60, description ≤160, one H1), http → https, www → apex at the root and on a deep path with the path preserved, the four sub-site roots, five commercial routes, live sitemap count equal to the local build for all five sites, and every sitemap URL answering 200 with the same copy as `dist/`. Result: 126/126 pages 200 and copy-identical; data reports 3 pages reordered with identical copy. Negative-tested twice (wrong redirect target, injected build marker). `audit:network` and `check:data` still pass. Details below. |
+| N31 | Verification + stale-brief close-out (no content change) | 2026-12-10 | `3d8d4fd` | 131 pages / 126 indexable | The job brief still opened with “当前从 N1 开始” while N1 shipped on 2026-11-10 and the queue closed at N26, so each firing risks re-editing finished pages. Re-ran the full gate instead (five builds, `audit:network`, `check:data`, `check:live`): all green, 5,867 links 0 broken, 126/126 live pages 200 and copy-identical, `www` deep path 301 → apex. Then replaced the plan’s “N1 is next” section with the closed-queue state and a standing rule for future firings (verification only; no new pages to move a count), and listed the six N1 acceptance items with their current evidence. Details below. |
 
 ## Partial / Blocked
 
 | Night | Task | Reason | Next action |
 |---|---|---|---|
 | — | None | No night was left partial. Open evidence items — 26/27 mm chemistry, bamboo calorific unit, BBQ record, packaging board specification, supplier registry checks, testing report — are listed in `docs/network-closeout-2026-11.md` §6. | Upgrade the source record when a document arrives; never type the value into page copy first. |
+
+## N31 verification detail
+
+- Why this unit: the scheduled brief still carried “当前从 N1 开始” plus the six N1 checks, but N1 shipped on 2026-11-10 (`346092e`) and the content queue closed at N26. `Next` was empty, so re-running N1 would have re-edited finished pages. The night ran the full gate and then removed the stale instruction at its source — the plan document the brief tells every run to read first.
+- Builds (fresh, all five repos, all clean at `0 ahead / 0 behind` before the run): data 34 (33 indexable), manufacturer 15 (14), testing 18 (17), knowledge 33 (32), main 31 (30) — 131 built, 126 indexable.
+- `npm run audit:network` → `main 31/30/30/1894`, `data 34/33/33/1867`, `manufacturer 15/14/14/346`, `testing 18/17/17/520`, `knowledge 33/32/32/1240`; `All checks passed. ✔`; 5,867 links, 0 broken; max title 59, max description 160. The N1 invariants (RFQ inbound minima, one `Service` node per service page, `Offer.url` → `/request-quote/`, eleven required routes) are part of this gate and passed.
+- `npm run check:data` (data.guotan) → `Data quality gate passed. ✔`.
+- `npm run check:live` → apex metadata ok; `http://` 301 → https; `www` root and `/export/` both 301 to the apex with the path preserved; four sub-site roots 200; `/request-quote/`, `/request-sample/`, `/products/`, `/private-label/`, `/export/` 200; per-site sitemap counts equal to the local builds; 126/126 sitemap URLs 200 and copy-identical (data: 3 pages reordered, same copy).
+- Doc change: `docs/content-upgrade-plan-2026-11.md` §5 replaced “N1 — Phase 0 repairs is next” with the closed-queue state, the standing verification path for any future firing, and the six N1 acceptance items with their current evidence. No page copy, price, MOQ, supplier, certification or statistic was touched.
+- Queue state: still empty. Every open item in `docs/network-closeout-2026-11.md` §6 needs a document or a commercial decision, so no content night can be filled without new evidence.
+- Schedule: `automations update` was retried to move the job to a monthly cadence; it was rejected again with “Automations tool is restricted to the current automation”. The cron (`0 4 * * *`, Asia/Shanghai) is unchanged; the edit needs the operator in Control UI.
 
 ## N30 verification detail
 
